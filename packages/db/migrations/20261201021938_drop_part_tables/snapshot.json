@@ -1,0 +1,521 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a503f492-65b0-4358-aa9d-1a369e192b50",
+  "prevIds": [
+    "bb520bfc-71a9-4b2b-a37f-f44f873f4123"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_skus"
+      ],
+      "writes": [
+        "s|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "n|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "e|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "n|con|public.tb_part_skus.tb_part_skus_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_part_skus",
+        "n|sch|public",
+        "e|col|public.tb_part_skus.group_id"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_price_observations"
+      ],
+      "writes": [
+        "s|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "n|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "e|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "n|con|public.tb_price_observations.tb_price_observations_sku_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_price_observations",
+        "n|sch|public",
+        "e|col|public.tb_price_observations.sku_id"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_daily_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "n|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "e|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "n|con|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_daily_prices",
+        "n|sch|public",
+        "e|col|public.tb_group_daily_prices.group_id"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_slot_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "n|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "e|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "n|con|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_slot_prices",
+        "n|sch|public",
+        "e|col|public.tb_group_slot_prices.group_id"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_groups"
+      ],
+      "writes": [
+        "s|tbl|public.tb_part_groups",
+        "n|tbl|public.tb_part_groups",
+        "e|tbl|public.tb_part_groups",
+        "n|rel|public.tb_part_groups",
+        "n|type|public.tb_part_groups"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_skus"
+      ],
+      "writes": [
+        "s|tbl|public.tb_part_skus",
+        "n|tbl|public.tb_part_skus",
+        "e|tbl|public.tb_part_skus",
+        "n|rel|public.tb_part_skus",
+        "n|type|public.tb_part_skus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_price_observations"
+      ],
+      "writes": [
+        "s|tbl|public.tb_price_observations",
+        "n|tbl|public.tb_price_observations",
+        "e|tbl|public.tb_price_observations",
+        "n|rel|public.tb_price_observations",
+        "n|type|public.tb_price_observations"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_category_daily_indexes"
+      ],
+      "writes": [
+        "s|tbl|public.tb_category_daily_indexes",
+        "n|tbl|public.tb_category_daily_indexes",
+        "e|tbl|public.tb_category_daily_indexes",
+        "n|rel|public.tb_category_daily_indexes",
+        "n|type|public.tb_category_daily_indexes"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_daily_prices"
+      ],
+      "writes": [
+        "s|tbl|public.tb_group_daily_prices",
+        "n|tbl|public.tb_group_daily_prices",
+        "e|tbl|public.tb_group_daily_prices",
+        "n|rel|public.tb_group_daily_prices",
+        "n|type|public.tb_group_daily_prices"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_slot_prices"
+      ],
+      "writes": [
+        "s|tbl|public.tb_group_slot_prices",
+        "n|tbl|public.tb_group_slot_prices",
+        "e|tbl|public.tb_group_slot_prices",
+        "n|rel|public.tb_group_slot_prices",
+        "n|type|public.tb_group_slot_prices"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_part_groups\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_part_skus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_price_observations\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_category_daily_indexes\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_group_daily_prices\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"tb_group_slot_prices\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"category\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"slug\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"search_query\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"is_active\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_groups\",\"updated_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"group_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"naver_product_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"title\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"brand\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"maker\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"first_seen_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"last_seen_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_part_skus\",\"updated_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_price_observations\",\"run_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_price_observations\",\"sku_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_price_observations\",\"lprice\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"category\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"price_date\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"index_value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"group_count\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_category_daily_indexes\",\"updated_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"group_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"price_date\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"open_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"high_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"low_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"close_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"slot_count\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_daily_prices\",\"updated_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"group_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"slot_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"run_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"sku_count\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"tb_group_slot_prices\",\"updated_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"tb_part_skus_group_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"tb_group_slot_prices_run_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_part_skus\",\"tb_part_skus_group_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_price_observations\",\"tb_price_observations_run_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_price_observations\",\"tb_price_observations_sku_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_group_daily_prices\",\"tb_group_daily_prices_group_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_group_slot_prices\",\"tb_group_slot_prices_group_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"tb_group_slot_prices\",\"tb_group_slot_prices_run_id_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_part_groups\",\"tb_part_groups_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_part_skus\",\"tb_part_skus_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_price_observations\",\"tb_price_observations_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_category_daily_indexes\",\"tb_category_daily_indexes_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_group_daily_prices\",\"tb_group_daily_prices_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"tb_group_slot_prices\",\"tb_group_slot_prices_pk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"tb_part_groups\",\"tb_part_groups_category_slug_uk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"tb_part_skus\",\"tb_part_skus_naver_product_id_uk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"tb_part_groups\",\"tb_part_groups_category_ck\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"tb_part_groups\",\"tb_part_groups_slug_ck\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"tb_part_skus\",\"tb_part_skus_status_ck\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"tb_price_observations\",\"tb_price_observations_lprice_ck\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"tb_category_daily_indexes\",\"tb_category_daily_indexes_category_ck\"]"
+    }
+  ]
+}

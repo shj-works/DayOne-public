@@ -1,0 +1,1 @@
+ALTER TABLE "tb_collector_runs" DROP CONSTRAINT "tb_collector_runs_job_ck", ADD CONSTRAINT "tb_collector_runs_job_ck" CHECK ("job" in ('fx', 'oil', 'ai', 'fx-backfill', 'oil-backfill'));

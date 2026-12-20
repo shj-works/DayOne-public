@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), var(--font-cjk, sans-serif);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-other: var(--chart-other);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  /* 차트 색. 1~5 는 dataviz 기본 팔레트 1~5번(파랑, 주황, 청록, 노랑, 분홍)이고 other 는 기타 조각의 회색이다.
+     이 순서로 놓아야 이웃한 색끼리 색약에서도 구별된다. 값이나 순서를 바꾸면 바탕색 기준으로 다시 검증한다. */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-other: #666666;
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* 어두운 남색 테마. 바탕은 남색, 카드는 반투명 남색, 테두리는 푸른 기가 도는 옅은 선이다.
+   글자는 바탕과 바탕 빛 가운데 모두에서 4.5:1 이상이 되게 맞췄다(muted-foreground 6.4 이상). */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.16 0.03 264);
+  --foreground: oklch(0.96 0.01 264);
+  --card: oklch(0.24 0.04 264 / 55%);
+  --card-foreground: oklch(0.96 0.01 264);
+  --popover: oklch(0.21 0.035 264);
+  --popover-foreground: oklch(0.96 0.01 264);
+  --primary: oklch(0.546 0.245 262.881);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.28 0.04 264);
+  --secondary-foreground: oklch(0.96 0.01 264);
+  --muted: oklch(0.28 0.04 264);
+  --muted-foreground: oklch(0.72 0.03 264);
+  --accent: oklch(0.28 0.04 264);
+  --accent-foreground: oklch(0.96 0.01 264);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.8 0.06 264 / 14%);
+  --input: oklch(0.8 0.06 264 / 18%);
+  --ring: oklch(0.62 0.19 259);
+  /* 어두운 바탕용 차트 색. 같은 다섯 색을 어두운 바탕에 맞춘 단계다.
+     남색 바탕과 바탕 빛 가운데에서 1~5 는 모두 3:1 이상이다. other 는 2:1 정도라 범례에 비중 글자를 늘 함께 보인다. */
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-other: #474747;
+  --sidebar: oklch(0.19 0.035 264);
+  --sidebar-foreground: oklch(0.96 0.01 264);
+  --sidebar-primary: oklch(0.546 0.245 262.881);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.28 0.04 264);
+  --sidebar-accent-foreground: oklch(0.96 0.01 264);
+  --sidebar-border: oklch(0.8 0.06 264 / 14%);
+  --sidebar-ring: oklch(0.62 0.19 259);
+  /* 바탕 빛 두 점의 색. 아래 base 층의 .dark body::before 가 쓴다. */
+  --glow-blue: oklch(0.55 0.2 260 / 22%);
+  --glow-orange: oklch(0.7 0.17 50 / 12%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* 어두운 테마의 바탕 빛. 오른쪽 위에 파랑, 오른쪽 가운데에 주황을 화면에 고정해 두고 본문은 그 위로 지나간다.
+     z-index -1 이라 body 바탕색 위, 본문 아래에 그려진다. 마우스와 터치는 받지 않는다. */
+  .dark body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(48rem 32rem at 85% -10%, var(--glow-blue), transparent 70%),
+      radial-gradient(36rem 36rem at 105% 60%, var(--glow-orange), transparent 70%);
+  }
+}

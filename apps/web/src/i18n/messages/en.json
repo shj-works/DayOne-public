@@ -1,0 +1,170 @@
+{
+  "Metadata": {
+    "title": "DayOne",
+    "description": "Dashboard for exchange rates, oil prices and AI token prices"
+  },
+  "LocaleSwitcher": {
+    "label": "Select language"
+  },
+  "UserMenu": {
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "SiteNav": {
+    "label": "Site menu",
+    "title": "Menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "home": "Home",
+    "indicators": "Indicators",
+    "converter": "Currency converter",
+    "ai": "AI",
+    "aiItems": {
+      "prices": "Model prices",
+      "calculator": "Cost calculator"
+    }
+  },
+  "Home": {
+    "title": "Overview"
+  },
+  "Indicators": {
+    "cardsLabel": "Indicators",
+    "noValue": "No data",
+    "asOf": "As of {date}",
+    "overviewRange": "Chart: last 12 months",
+    "name": {
+      "usd-krw": "US Dollar",
+      "eur-krw": "Euro",
+      "jpy100-krw": "Japanese Yen (100)",
+      "gbp-krw": "British Pound",
+      "cnh-krw": "Chinese Yuan (Offshore)",
+      "brent": "Brent Crude",
+      "wti": "WTI Crude"
+    },
+    "unit": {
+      "fx": "KRW",
+      "oil": "USD/bbl"
+    },
+    "category": {
+      "fx": "Exchange rates",
+      "oil": "Oil prices"
+    }
+  },
+  "IndicatorChart": {
+    "rangeLabel": "Chart range",
+    "ranges": {
+      "1m": "1M",
+      "3m": "3M",
+      "1y": "1Y",
+      "5y": "5Y",
+      "all": "All"
+    }
+  },
+  "FxConverter": {
+    "title": "Currency converter",
+    "intro": "Pick a currency and enter an amount to see it in the other currencies right away.",
+    "fromLabel": "Convert from",
+    "amount": "Amount ({currency})",
+    "resultTitle": "In other currencies",
+    "noRate": "No rate",
+    "noRates": "No exchange rate data yet.",
+    "asOf": "Rates as of {date}",
+    "asOfRange": "Rates as of {start} to {end}",
+    "sourceNote": "Calculated from the base rates the Export-Import Bank of Korea publishes each business day. Pairs without the won are calculated through the won rate, and weekends and holidays use the last business day's rates.",
+    "bankNote": "Banks charge fees on actual exchanges, so the amount you get will differ.",
+    "currency": {
+      "KRW": "South Korean Won",
+      "USD": "US Dollar",
+      "EUR": "Euro",
+      "JPY": "Japanese Yen",
+      "GBP": "British Pound",
+      "CNY": "Chinese Yuan (Offshore)"
+    }
+  },
+  "AiPrices": {
+    "title": "AI model prices",
+    "usageNote": "Models ranked by tokens used on OpenRouter from {start} to {end}. Only days in the daily top 50 are counted, and share is of all OpenRouter tokens in the same period. Free models are excluded.",
+    "priceNote": "Prices are the official prices charged directly by the company that makes each model (per the LiteLLM price list). Models without a confirmed official price are left blank.",
+    "unitNote": "Prices are per 1 million tokens, in US dollars.",
+    "localNote": "Smaller figures are approximate amounts converted at $1 = {rate}.",
+    "cacheNote": "Cache read and cache write are separate input prices charged when the same leading content is sent repeatedly.",
+    "overviewUnit": "Per 1M tokens, input / output (USD)",
+    "approx": "about {amount}",
+    "noData": "No data",
+    "noUsage": "No usage data yet.",
+    "noOfficialPrice": "Official price not confirmed",
+    "none": "None",
+    "columns": {
+      "rank": "Rank",
+      "model": "Model",
+      "usage": "Usage",
+      "input": "Input",
+      "output": "Output",
+      "cacheRead": "Cache read",
+      "cacheWrite": "Cache write",
+      "maxInput": "Max input tokens"
+    }
+  },
+  "AiUsageOverview": {
+    "title": "AI usage share",
+    "period": "OpenRouter tokens, {start} to {end}",
+    "companies": "Share by company",
+    "totalLabel": "All OpenRouter tokens",
+    "other": "Other",
+    "models": "Top {count} models",
+    "more": "See full ranking and prices",
+    "freeNote": "Company shares include tokens from free models; the model ranking excludes free models. All shares are of total OpenRouter tokens in the same period.",
+    "noUsage": "No usage data yet."
+  },
+  "AiCalculator": {
+    "title": "AI cost calculator",
+    "intro": "Pick a job to fill in an estimated daily usage. Edit the numbers to see each model's monthly API cost and its share of your pay right away, and compare it with subscription plan prices.",
+    "inputTitle": "Usage",
+    "jobLabel": "Job",
+    "jobs": {
+      "office": "Office worker",
+      "developer": "Developer",
+      "student": "Student",
+      "writer": "Writer / marketer",
+      "light": "Occasional user"
+    },
+    "jobNote": "Job values are rough estimates. Clear a field or pick the job again to return to the estimate.",
+    "requests": "Requests per day",
+    "inputTokens": "Input tokens per request",
+    "outputTokens": "Output tokens per request",
+    "days": "Days used per month",
+    "pay": "Monthly take-home pay ({currency})",
+    "payHint": "Enter it to also see the share of your pay.",
+    "resultTitle": "Estimated monthly cost via the API",
+    "monthlyTokens": "Tokens per month",
+    "tokenSplit": "Input {input} / output {output}",
+    "cheapest": "Cheapest model",
+    "priciest": "Most expensive model",
+    "ofPay": "{share} of pay",
+    "listLabel": "Monthly cost by model (cheapest first)",
+    "noPrices": "No price data yet.",
+    "formulaNote": "Monthly cost = days used × requests per day × (input tokens × input price + output tokens × output price), using the official API prices of the company that makes each model (per the LiteLLM price list).",
+    "scopeNote": "Cache discounts, free usage and taxes are not included.",
+    "rateNote": "Amounts are approximate, converted at $1 = {rate}.",
+    "plansTitle": "Monthly price on a subscription plan",
+    "plansList": "Monthly price by plan (cheapest first)",
+    "plansNote": "This is a fixed amount paid every month regardless of usage, and each plan has different usage limits. Prices are for monthly billing in the US, so local prices may differ by country and taxes may be added. DeepSeek is not listed because its official site shows no paid subscription plan.",
+    "plansSource": "Prices from each company's official page, checked {date}. Click a plan name to open that page."
+  },
+  "SiteFooter": {
+    "sources": "Sources",
+    "koreaexim": "Export-Import Bank of Korea",
+    "eia": "U.S. Energy Information Administration (EIA)",
+    "litellm": "AI prices: LiteLLM",
+    "chart": "Charts: TradingView",
+    "openrouter": "AI usage: <source>OpenRouter</source> (<license>CC BY 4.0</license>, aggregated into 30-day totals)",
+    "lastCollected": "Last collected",
+    "jobs": {
+      "fx": "Exchange rates",
+      "oil": "Oil prices",
+      "ai": "AI prices",
+      "ai-usage": "AI usage"
+    },
+    "never": "No record"
+  }
+}

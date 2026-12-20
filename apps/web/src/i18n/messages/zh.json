@@ -1,0 +1,170 @@
+{
+  "Metadata": {
+    "title": "DayOne",
+    "description": "汇率、油价和 AI Token 价格看板"
+  },
+  "LocaleSwitcher": {
+    "label": "选择语言"
+  },
+  "UserMenu": {
+    "signIn": "登录",
+    "signOut": "退出登录"
+  },
+  "SiteNav": {
+    "label": "网站菜单",
+    "title": "菜单",
+    "open": "打开菜单",
+    "close": "关闭菜单",
+    "home": "首页",
+    "indicators": "指标",
+    "converter": "汇率换算",
+    "ai": "AI",
+    "aiItems": {
+      "prices": "模型价格",
+      "calculator": "费用计算器"
+    }
+  },
+  "Home": {
+    "title": "概览"
+  },
+  "Indicators": {
+    "cardsLabel": "指标列表",
+    "noValue": "暂无数据",
+    "asOf": "截至 {date}",
+    "overviewRange": "图表: 近一年",
+    "name": {
+      "usd-krw": "美元",
+      "eur-krw": "欧元",
+      "jpy100-krw": "日元 (100日元)",
+      "gbp-krw": "英镑",
+      "cnh-krw": "离岸人民币",
+      "brent": "布伦特原油",
+      "wti": "WTI原油"
+    },
+    "unit": {
+      "fx": "韩元",
+      "oil": "美元/桶"
+    },
+    "category": {
+      "fx": "汇率",
+      "oil": "油价"
+    }
+  },
+  "IndicatorChart": {
+    "rangeLabel": "图表区间",
+    "ranges": {
+      "1m": "1M",
+      "3m": "3M",
+      "1y": "1Y",
+      "5y": "5Y",
+      "all": "全部"
+    }
+  },
+  "FxConverter": {
+    "title": "汇率换算",
+    "intro": "选择货币并输入金额，即可马上算出换成其他货币是多少。",
+    "fromLabel": "要换算的货币",
+    "amount": "金额 ({currency})",
+    "resultTitle": "换算成其他货币",
+    "noRate": "暂无汇率",
+    "noRates": "暂无汇率数据。",
+    "asOf": "截至 {date} 的汇率",
+    "asOfRange": "{start} 至 {end} 的汇率",
+    "sourceNote": "按韩国进出口银行每个工作日公布的买卖基准汇率计算。韩元以外的货币之间经由韩元汇率换算，周末和节假日使用最近一个工作日的汇率。",
+    "bankNote": "在银行实际兑换时会收取手续费，金额会有所不同。",
+    "currency": {
+      "KRW": "韩元",
+      "USD": "美元",
+      "EUR": "欧元",
+      "JPY": "日元",
+      "GBP": "英镑",
+      "CNY": "离岸人民币"
+    }
+  },
+  "AiPrices": {
+    "title": "AI 模型价格",
+    "usageNote": "按 {start} 至 {end} 期间在 OpenRouter 上使用的 Token 数从多到少排列。只累加每日进入前 50 名当天的 Token 数，占比为同期 OpenRouter 全部 Token 数的比例。已排除免费模型。",
+    "priceNote": "价格为模型开发公司直接提供的官方价格(依据 LiteLLM 价格表)，未能确认官方价格的模型留空。",
+    "unitNote": "价格为每 100 万 Token 的价格，单位为美元。",
+    "localNote": "小字为按 1 美元 = {rate} 换算的大致金额。",
+    "cacheNote": "缓存读取和缓存写入是重复发送相同开头内容时单独计费的输入价格。",
+    "overviewUnit": "每 100 万 Token 输入 / 输出 (美元)",
+    "approx": "约 {amount}",
+    "noData": "暂无数据",
+    "noUsage": "暂无使用量数据。",
+    "noOfficialPrice": "官方价格未确认",
+    "none": "无",
+    "columns": {
+      "rank": "排名",
+      "model": "模型",
+      "usage": "使用量",
+      "input": "输入",
+      "output": "输出",
+      "cacheRead": "缓存读取",
+      "cacheWrite": "缓存写入",
+      "maxInput": "最大输入 Token"
+    }
+  },
+  "AiUsageOverview": {
+    "title": "AI 使用量占比",
+    "period": "按 OpenRouter Token 数，{start} 至 {end}",
+    "companies": "各公司占比",
+    "totalLabel": "OpenRouter 全部 Token",
+    "other": "其他",
+    "models": "使用最多的前 {count} 个模型",
+    "more": "查看完整排名和价格",
+    "freeNote": "各公司占比包含免费模型的 Token，模型排名已排除免费模型。占比均为同期 OpenRouter 全部 Token 数的比例。",
+    "noUsage": "暂无使用量数据。"
+  },
+  "AiCalculator": {
+    "title": "AI 费用计算器",
+    "intro": "选择职业后会填入每日使用量的估计值。修改数字即可立即计算各模型每月的 API 费用及其占月薪的比例，并可与订阅套餐价格对比。",
+    "inputTitle": "使用量",
+    "jobLabel": "职业",
+    "jobs": {
+      "office": "办公室职员",
+      "developer": "开发者",
+      "student": "学生",
+      "writer": "写作·营销",
+      "light": "偶尔使用"
+    },
+    "jobNote": "各职业的数值为大致估计。清空输入框或再次点击职业即可恢复估计值。",
+    "requests": "每日请求数",
+    "inputTokens": "每次请求的输入 Token",
+    "outputTokens": "每次请求的输出 Token",
+    "days": "每月使用天数",
+    "pay": "每月到手工资 ({currency})",
+    "payHint": "填写后会同时显示占月薪的比例。",
+    "resultTitle": "通过 API 使用时的每月预计费用",
+    "monthlyTokens": "每月 Token",
+    "tokenSplit": "输入 {input} / 输出 {output}",
+    "cheapest": "最便宜的模型",
+    "priciest": "最贵的模型",
+    "ofPay": "占月薪 {share}",
+    "listLabel": "各模型每月费用 (从低到高)",
+    "noPrices": "暂无价格数据。",
+    "formulaNote": "每月费用 = 使用天数 × 每日请求数 × (输入 Token × 输入价格 + 输出 Token × 输出价格)，价格为模型开发公司的官方 API 价格(依据 LiteLLM 价格表)。",
+    "scopeNote": "未计入缓存折扣、免费额度和税费。",
+    "rateNote": "金额为按 1 美元 = {rate} 换算的大致值。",
+    "plansTitle": "使用订阅套餐时的每月费用",
+    "plansList": "各套餐每月费用 (从低到高)",
+    "plansNote": "这是与使用量无关、每月固定支付的金额，各套餐的使用上限不同。价格为在美国按月付费时的价格，各国当地价格可能不同，且可能另行加收税费。DeepSeek 官网未列出付费订阅套餐，因此未收录。",
+    "plansSource": "价格来自各公司官方页面(确认日期 {date})。点击套餐名称即可打开该页面。"
+  },
+  "SiteFooter": {
+    "sources": "数据来源",
+    "koreaexim": "韩国进出口银行",
+    "eia": "美国能源信息署(EIA)",
+    "litellm": "AI 价格: LiteLLM",
+    "chart": "图表: TradingView",
+    "openrouter": "AI 使用量: <source>OpenRouter</source> (<license>CC BY 4.0</license>，已加工为 30 天合计)",
+    "lastCollected": "最近采集",
+    "jobs": {
+      "fx": "汇率",
+      "oil": "油价",
+      "ai": "AI 价格",
+      "ai-usage": "AI 使用量"
+    },
+    "never": "暂无记录"
+  }
+}

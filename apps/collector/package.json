@@ -1,0 +1,17 @@
+{
+  "name": "@dayone/collector",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dayone/db": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "typescript": "^5"
+  }
+}

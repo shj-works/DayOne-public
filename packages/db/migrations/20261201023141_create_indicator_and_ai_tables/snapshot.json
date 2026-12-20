@@ -1,0 +1,1192 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "425c229a-c5a4-44e9-8ef8-95e112c1408e",
+  "prevIds": [
+    "a503f492-65b0-4358-aa9d-1a369e192b50"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_indicator_daily_values"
+      ],
+      "writes": [
+        "s|tbl|public.tb_indicator_daily_values",
+        "n|tbl|public.tb_indicator_daily_values",
+        "e|tbl|public.tb_indicator_daily_values",
+        "n|rel|public.tb_indicator_daily_values",
+        "n|type|public.tb_indicator_daily_values",
+        "n|rel|public.tb_indicator_daily_values_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_indicators"
+      ],
+      "writes": [
+        "s|tbl|public.tb_indicators",
+        "n|tbl|public.tb_indicators",
+        "e|tbl|public.tb_indicators",
+        "n|rel|public.tb_indicators",
+        "n|type|public.tb_indicators",
+        "n|rel|public.tb_indicators_pk",
+        "n|rel|public.tb_indicators_code_uk",
+        "n|rel|public.tb_indicators_source_source_key_uk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_model_prices"
+      ],
+      "writes": [
+        "s|tbl|public.tb_ai_model_prices",
+        "n|tbl|public.tb_ai_model_prices",
+        "e|tbl|public.tb_ai_model_prices",
+        "n|rel|public.tb_ai_model_prices",
+        "n|type|public.tb_ai_model_prices",
+        "n|rel|public.tb_ai_model_prices_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_models"
+      ],
+      "writes": [
+        "s|tbl|public.tb_ai_models",
+        "n|tbl|public.tb_ai_models",
+        "e|tbl|public.tb_ai_models",
+        "n|rel|public.tb_ai_models",
+        "n|type|public.tb_ai_models",
+        "n|rel|public.tb_ai_models_pk",
+        "n|rel|public.tb_ai_models_model_key_uk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_indicator_daily_values"
+      ],
+      "writes": [
+        "s|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_indicator_id_fk",
+        "n|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_indicator_id_fk",
+        "e|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_indicator_id_fk",
+        "n|con|public.tb_indicator_daily_values.tb_indicator_daily_values_indicator_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_indicator_daily_values",
+        "n|sch|public",
+        "n|tbl|public.tb_indicators",
+        "n|sch|public",
+        "n|col|public.tb_indicator_daily_values.indicator_id",
+        "n|col|public.tb_indicators.id",
+        "e|uniqueness|public.tb_indicators.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_indicator_daily_values"
+      ],
+      "writes": [
+        "s|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_run_id_fk",
+        "n|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_run_id_fk",
+        "e|fk|public.tb_indicator_daily_values.tb_indicator_daily_values_run_id_fk",
+        "n|con|public.tb_indicator_daily_values.tb_indicator_daily_values_run_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_indicator_daily_values",
+        "n|sch|public",
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_indicator_daily_values.run_id",
+        "n|col|public.tb_collector_runs.id",
+        "e|uniqueness|public.tb_collector_runs.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_model_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_ai_model_prices.tb_ai_model_prices_model_id_fk",
+        "n|fk|public.tb_ai_model_prices.tb_ai_model_prices_model_id_fk",
+        "e|fk|public.tb_ai_model_prices.tb_ai_model_prices_model_id_fk",
+        "n|con|public.tb_ai_model_prices.tb_ai_model_prices_model_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_ai_model_prices",
+        "n|sch|public",
+        "n|tbl|public.tb_ai_models",
+        "n|sch|public",
+        "n|col|public.tb_ai_model_prices.model_id",
+        "n|col|public.tb_ai_models.id",
+        "e|uniqueness|public.tb_ai_models.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_model_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_ai_model_prices.tb_ai_model_prices_run_id_fk",
+        "n|fk|public.tb_ai_model_prices.tb_ai_model_prices_run_id_fk",
+        "e|fk|public.tb_ai_model_prices.tb_ai_model_prices_run_id_fk",
+        "n|con|public.tb_ai_model_prices.tb_ai_model_prices_run_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_ai_model_prices",
+        "n|sch|public",
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_ai_model_prices.run_id",
+        "n|col|public.tb_collector_runs.id",
+        "e|uniqueness|public.tb_collector_runs.id"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_collector_runs"
+      ],
+      "writes": [
+        "s|ck|public.tb_collector_runs.tb_collector_runs_job_ck"
+      ],
+      "reads": [
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_collector_runs.job",
+        "e|col|public.tb_collector_runs.job"
+      ],
+      "sqlHash": "95be5df277e5156e"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tb_indicator_daily_values",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tb_indicators",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tb_ai_model_prices",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tb_ai_models",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "indicator_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "value_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "value",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "run_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "updated_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "tb_indicators_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "category",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "source_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "updated_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "model_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "slot_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "run_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "input_usd_per_token",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "output_usd_per_token",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "cache_read_usd_per_token",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "cache_write_usd_per_token",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "updated_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "tb_ai_models_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "model_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "provider",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "mode",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "max_input_tokens",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "max_output_tokens",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "deprecation_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "first_seen_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "last_seen_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "updated_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "tb_indicator_daily_values_indicator_id_fk",
+        "nameExplicit": true,
+        "columns": [
+          "indicator_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tb_indicators",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "tb_indicator_daily_values_run_id_fk",
+        "nameExplicit": true,
+        "columns": [
+          "run_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tb_collector_runs",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_model_id_fk",
+        "nameExplicit": true,
+        "columns": [
+          "model_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tb_ai_models",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_run_id_fk",
+        "nameExplicit": true,
+        "columns": [
+          "run_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tb_collector_runs",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicator_daily_values",
+        "name": "tb_indicator_daily_values_pk",
+        "columns": [
+          "indicator_id",
+          "value_date"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_pk",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_pk",
+        "columns": [
+          "model_id",
+          "slot_at"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "tb_ai_models_pk",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_code_uk",
+        "nameExplicit": true,
+        "columns": [
+          "code"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_source_source_key_uk",
+        "nameExplicit": true,
+        "columns": [
+          "source",
+          "source_key"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_models",
+        "name": "tb_ai_models_model_key_uk",
+        "nameExplicit": true,
+        "columns": [
+          "model_key"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_code_ck",
+        "value": "\"code\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_category_ck",
+        "value": "\"category\" in ('fx', 'oil')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_source_ck",
+        "value": "\"source\" in ('koreaexim', 'eia')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_indicators",
+        "name": "tb_indicators_currency_ck",
+        "value": "\"currency\" ~ '^[A-Z]{3}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_input_usd_per_token_ck",
+        "value": "\"input_usd_per_token\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_output_usd_per_token_ck",
+        "value": "\"output_usd_per_token\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_cache_read_usd_per_token_ck",
+        "value": "\"cache_read_usd_per_token\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_prices",
+        "name": "tb_ai_model_prices_cache_write_usd_per_token_ck",
+        "value": "\"cache_write_usd_per_token\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"tb_collector_runs\",\"tb_collector_runs_job_ck\"]",
+      "set": {
+        "value": "\"job\" in ('fx', 'oil', 'ai')"
+      }
+    }
+  ]
+}

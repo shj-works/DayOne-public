@@ -1,0 +1,25 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  // 모든 작업에 넘기되 캐시 판단에는 쓰지 않는 환경 변수. Vercel 에 넣은 Next 텔레메트리 끄기 값이 next 명령까지 가게 한다.
+  "globalPassThroughEnv": ["NEXT_TELEMETRY_DISABLED"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      // turbo 는 여기 적은 환경 변수만 작업에 넘긴다(엄격 모드). Vercel 은 turbo run build 로 빌드하므로
+      // 웹이 화면을 미리 그릴 때 읽는 DATABASE_URL 을 적는다. 값이 바뀌면 캐시를 다시 쓰지 않고 새로 빌드한다.
+      // 로컬은 next 가 apps/web/.env.local 을 직접 읽으므로 이 줄과 상관없다.
+      "env": ["DATABASE_URL"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@dayone/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.ts",
+    "./queries/*": "./src/queries/*.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "drizzle-kit": "1.0.0-rc.6",
+    "typescript": "^5"
+  }
+}

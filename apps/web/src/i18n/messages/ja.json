@@ -1,0 +1,170 @@
+{
+  "Metadata": {
+    "title": "DayOne",
+    "description": "為替レート・原油価格・AIトークン価格のダッシュボード"
+  },
+  "LocaleSwitcher": {
+    "label": "言語を選択"
+  },
+  "UserMenu": {
+    "signIn": "ログイン",
+    "signOut": "ログアウト"
+  },
+  "SiteNav": {
+    "label": "サイトメニュー",
+    "title": "メニュー",
+    "open": "メニューを開く",
+    "close": "メニューを閉じる",
+    "home": "ホーム",
+    "indicators": "指標",
+    "converter": "為替計算機",
+    "ai": "AI",
+    "aiItems": {
+      "prices": "モデル価格",
+      "calculator": "コスト計算機"
+    }
+  },
+  "Home": {
+    "title": "概要"
+  },
+  "Indicators": {
+    "cardsLabel": "指標一覧",
+    "noValue": "データなし",
+    "asOf": "{date}時点",
+    "overviewRange": "チャート: 直近1年",
+    "name": {
+      "usd-krw": "米ドル",
+      "eur-krw": "ユーロ",
+      "jpy100-krw": "日本円 (100円)",
+      "gbp-krw": "英ポンド",
+      "cnh-krw": "人民元 (オフショア)",
+      "brent": "ブレント原油",
+      "wti": "WTI原油"
+    },
+    "unit": {
+      "fx": "ウォン",
+      "oil": "ドル/バレル"
+    },
+    "category": {
+      "fx": "為替レート",
+      "oil": "原油価格"
+    }
+  },
+  "IndicatorChart": {
+    "rangeLabel": "チャート期間",
+    "ranges": {
+      "1m": "1M",
+      "3m": "3M",
+      "1y": "1Y",
+      "5y": "5Y",
+      "all": "全期間"
+    }
+  },
+  "FxConverter": {
+    "title": "為替計算機",
+    "intro": "通貨を選んで金額を入力すると、ほかの通貨でいくらになるかをすぐに計算します。",
+    "fromLabel": "換算元の通貨",
+    "amount": "金額 ({currency})",
+    "resultTitle": "ほかの通貨での金額",
+    "noRate": "レートなし",
+    "noRates": "まだ為替レートのデータがありません。",
+    "asOf": "{date}時点のレート",
+    "asOfRange": "{start}〜{end}時点のレート",
+    "sourceNote": "韓国輸出入銀行が営業日ごとに発表する売買基準率で計算しています。ウォン以外の通貨どうしはウォンのレートを経由して計算し、土日祝日は直近の営業日のレートを使います。",
+    "bankNote": "銀行で実際に両替するときは手数料がかかるため、金額は異なります。",
+    "currency": {
+      "KRW": "韓国ウォン",
+      "USD": "米ドル",
+      "EUR": "ユーロ",
+      "JPY": "日本円",
+      "GBP": "英ポンド",
+      "CNY": "人民元 (オフショア)"
+    }
+  },
+  "AiPrices": {
+    "title": "AIモデル価格",
+    "usageNote": "OpenRouterで{start}〜{end}に多く使われたモデルの順です。日ごとの上位50位に入った日のトークン数だけを合計し、シェアは同じ期間のOpenRouter全体のトークン数に対する割合です。無料モデルは除いています。",
+    "priceNote": "価格はモデルを作った会社が直接提供する公式価格(LiteLLM価格表に基づく)で、確認できないモデルは空欄にしています。",
+    "unitNote": "100万トークンあたりの価格で、単位は米ドルです。",
+    "localNote": "小さい数字は1ドル = {rate}で換算した概算です。",
+    "cacheNote": "キャッシュ読み取りとキャッシュ書き込みは、同じ前半部分を繰り返し送るときに別にかかる入力価格です。",
+    "overviewUnit": "100万トークンあたり 入力 / 出力 (米ドル)",
+    "approx": "約{amount}",
+    "noData": "データなし",
+    "noUsage": "使用量データはまだありません。",
+    "noOfficialPrice": "公式価格未確認",
+    "none": "なし",
+    "columns": {
+      "rank": "順位",
+      "model": "モデル",
+      "usage": "使用量",
+      "input": "入力",
+      "output": "出力",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheWrite": "キャッシュ書き込み",
+      "maxInput": "最大入力トークン"
+    }
+  },
+  "AiUsageOverview": {
+    "title": "AI使用量シェア",
+    "period": "OpenRouterのトークン数、{start}〜{end}",
+    "companies": "会社別シェア",
+    "totalLabel": "OpenRouter全体のトークン",
+    "other": "その他",
+    "models": "よく使われたモデル 上位{count}",
+    "more": "順位と価格をすべて見る",
+    "freeNote": "会社別シェアには無料モデルのトークンも含み、モデル順位では無料モデルを除いています。シェアはいずれも同じ期間のOpenRouter全体のトークン数に対する割合です。",
+    "noUsage": "使用量データはまだありません。"
+  },
+  "AiCalculator": {
+    "title": "AIコスト計算機",
+    "intro": "職業を選ぶと1日の使用量の推定値が入ります。数字を変えると、モデルごとの月額APIコストと月給に対する割合をすぐに計算し、サブスクリプションの料金とも比べられます。",
+    "inputTitle": "使用量",
+    "jobLabel": "職業",
+    "jobs": {
+      "office": "事務職",
+      "developer": "開発者",
+      "student": "学生",
+      "writer": "ライター・マーケター",
+      "light": "たまに使う人"
+    },
+    "jobNote": "職業別の値はおおよその推定値です。欄を空にするか職業をもう一度押すと推定値に戻ります。",
+    "requests": "1日のリクエスト数",
+    "inputTokens": "リクエストあたりの入力トークン",
+    "outputTokens": "リクエストあたりの出力トークン",
+    "days": "月の利用日数",
+    "pay": "月の手取り額 ({currency})",
+    "payHint": "入力すると月給に対する割合も表示します。",
+    "resultTitle": "APIで使う場合の月の予想コスト",
+    "monthlyTokens": "月のトークン",
+    "tokenSplit": "入力 {input} / 出力 {output}",
+    "cheapest": "最も安いモデル",
+    "priciest": "最も高いモデル",
+    "ofPay": "月給の{share}",
+    "listLabel": "モデル別の月額コスト (安い順)",
+    "noPrices": "価格データはまだありません。",
+    "formulaNote": "月額コスト = 利用日数 × 1日のリクエスト数 × (入力トークン × 入力価格 + 出力トークン × 出力価格)で、価格はモデルを作った会社の公式API価格(LiteLLM価格表に基づく)です。",
+    "scopeNote": "キャッシュ割引、無料枠、税金は含めていません。",
+    "rateNote": "金額は1ドル = {rate}で換算した概算です。",
+    "plansTitle": "サブスクリプションで使う場合の月額",
+    "plansList": "プラン別の月額 (安い順)",
+    "plansNote": "使用量に関係なく毎月支払う金額で、プランごとに利用上限が異なります。米国で月払いする場合の価格のため、国によって現地価格が異なることがあり、税金が別にかかることがあります。DeepSeekは公式サイトに有料サブスクリプションがないため載せていません。",
+    "plansSource": "各社の公式ページで確認した価格です(確認日 {date})。プラン名を押すとそのページが開きます。"
+  },
+  "SiteFooter": {
+    "sources": "出典",
+    "koreaexim": "韓国輸出入銀行",
+    "eia": "米国エネルギー情報局(EIA)",
+    "litellm": "AI価格: LiteLLM",
+    "chart": "チャート: TradingView",
+    "openrouter": "AI使用量: <source>OpenRouter</source> (<license>CC BY 4.0</license>、30日合計に加工)",
+    "lastCollected": "最終収集",
+    "jobs": {
+      "fx": "為替",
+      "oil": "原油",
+      "ai": "AI価格",
+      "ai-usage": "AI使用量"
+    },
+    "never": "記録なし"
+  }
+}

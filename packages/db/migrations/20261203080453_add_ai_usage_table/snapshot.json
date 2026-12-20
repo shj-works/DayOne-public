@@ -1,0 +1,261 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "95a0b6be-ae8e-4bdf-b999-16c8d4846791",
+  "prevIds": [
+    "6da156d0-45cd-42df-8055-1fc7b215fde8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_model_daily_tokens"
+      ],
+      "writes": [
+        "s|tbl|public.tb_ai_model_daily_tokens",
+        "n|tbl|public.tb_ai_model_daily_tokens",
+        "e|tbl|public.tb_ai_model_daily_tokens",
+        "n|rel|public.tb_ai_model_daily_tokens",
+        "n|type|public.tb_ai_model_daily_tokens",
+        "n|rel|public.tb_ai_model_daily_tokens_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_ai_model_daily_tokens"
+      ],
+      "writes": [
+        "s|fk|public.tb_ai_model_daily_tokens.tb_ai_model_daily_tokens_run_id_fk",
+        "n|fk|public.tb_ai_model_daily_tokens.tb_ai_model_daily_tokens_run_id_fk",
+        "e|fk|public.tb_ai_model_daily_tokens.tb_ai_model_daily_tokens_run_id_fk",
+        "n|con|public.tb_ai_model_daily_tokens.tb_ai_model_daily_tokens_run_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_ai_model_daily_tokens",
+        "n|sch|public",
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_ai_model_daily_tokens.run_id",
+        "n|col|public.tb_collector_runs.id",
+        "e|uniqueness|public.tb_collector_runs.id"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_collector_runs"
+      ],
+      "writes": [
+        "s|ck|public.tb_collector_runs.tb_collector_runs_job_ck"
+      ],
+      "reads": [
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_collector_runs.job",
+        "e|col|public.tb_collector_runs.job"
+      ],
+      "sqlHash": "9f73bebafda51bd0"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tb_ai_model_daily_tokens",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "usage_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "model_slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "total_tokens",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "run_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "updated_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "CURRENT_USER",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "tb_ai_model_daily_tokens_run_id_fk",
+        "nameExplicit": true,
+        "columns": [
+          "run_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tb_collector_runs",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "tb_ai_model_daily_tokens_pk",
+        "columns": [
+          "usage_date",
+          "model_slug"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tb_ai_model_daily_tokens",
+        "name": "tb_ai_model_daily_tokens_total_tokens_ck",
+        "value": "\"total_tokens\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"tb_collector_runs\",\"tb_collector_runs_job_ck\"]",
+      "set": {
+        "value": "\"job\" in ('fx', 'oil', 'ai', 'ai-usage', 'fx-backfill', 'oil-backfill')"
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "Metadata": {
+    "title": "DayOne",
+    "description": "환율, 유가, AI 토큰 가격 대시보드"
+  },
+  "LocaleSwitcher": {
+    "label": "언어 선택"
+  },
+  "UserMenu": {
+    "signIn": "로그인",
+    "signOut": "로그아웃"
+  },
+  "SiteNav": {
+    "label": "사이트 메뉴",
+    "title": "메뉴",
+    "open": "메뉴 열기",
+    "close": "메뉴 닫기",
+    "home": "홈",
+    "indicators": "지표",
+    "converter": "환율 계산기",
+    "ai": "AI",
+    "aiItems": {
+      "prices": "모델 가격",
+      "calculator": "비용 계산기"
+    }
+  },
+  "Home": {
+    "title": "Overview"
+  },
+  "Indicators": {
+    "cardsLabel": "지표 목록",
+    "noValue": "데이터 없음",
+    "asOf": "{date} 기준",
+    "overviewRange": "차트: 최근 1년",
+    "name": {
+      "usd-krw": "미국 달러",
+      "eur-krw": "유로",
+      "jpy100-krw": "일본 엔 (100엔)",
+      "gbp-krw": "영국 파운드",
+      "cnh-krw": "중국 위안 (역외)",
+      "brent": "브렌트유",
+      "wti": "WTI 원유"
+    },
+    "unit": {
+      "fx": "원",
+      "oil": "달러/배럴"
+    },
+    "category": {
+      "fx": "환율",
+      "oil": "유가"
+    }
+  },
+  "IndicatorChart": {
+    "rangeLabel": "차트 기간",
+    "ranges": {
+      "1m": "1M",
+      "3m": "3M",
+      "1y": "1Y",
+      "5y": "5Y",
+      "all": "전체"
+    }
+  },
+  "FxConverter": {
+    "title": "환율 계산기",
+    "intro": "통화를 고르고 금액을 넣으면 다른 통화로 얼마인지 바로 계산합니다.",
+    "fromLabel": "바꿀 통화",
+    "amount": "금액 ({currency})",
+    "resultTitle": "다른 통화로 바꾼 금액",
+    "noRate": "환율 없음",
+    "noRates": "아직 환율 데이터가 없습니다.",
+    "asOf": "{date} 기준 환율",
+    "asOfRange": "{start} ~ {end} 기준 환율",
+    "sourceNote": "한국수출입은행이 영업일마다 발표하는 매매기준율로 계산합니다. 원화가 아닌 통화끼리는 원화 환율을 거쳐 계산하고, 주말과 공휴일에는 마지막 영업일 환율을 씁니다.",
+    "bankNote": "은행에서 실제로 바꿀 때는 수수료가 붙어 금액이 다릅니다.",
+    "currency": {
+      "KRW": "대한민국 원",
+      "USD": "미국 달러",
+      "EUR": "유로",
+      "JPY": "일본 엔",
+      "GBP": "영국 파운드",
+      "CNY": "중국 위안 (역외)"
+    }
+  },
+  "AiPrices": {
+    "title": "AI 모델 가격",
+    "usageNote": "OpenRouter에서 {start} ~ {end} 동안 많이 쓰인 모델 순서입니다. 날마다 상위 50위에 든 날의 토큰 수만 더했고, 비중은 같은 기간 OpenRouter 전체 토큰 수 대비입니다. 무료 모델은 뺐습니다.",
+    "priceNote": "가격은 모델을 만든 회사가 직접 받는 공식 가격(LiteLLM 가격표 기준)이며, 확인되지 않은 모델은 비워 둡니다.",
+    "unitNote": "토큰 100만 개당 가격이며 단위는 미국 달러입니다.",
+    "localNote": "작은 글씨는 환율 1달러 = {rate} 기준으로 바꾼 대략의 금액입니다.",
+    "cacheNote": "캐시 읽기와 캐시 쓰기는 같은 앞부분을 되풀이해 보낼 때 따로 매기는 입력 가격입니다.",
+    "overviewUnit": "100만 토큰당 입력 / 출력 (미국 달러)",
+    "approx": "약 {amount}",
+    "noData": "데이터 없음",
+    "noUsage": "아직 사용량 데이터가 없습니다.",
+    "noOfficialPrice": "공식 가격 확인 안 됨",
+    "none": "없음",
+    "columns": {
+      "rank": "순위",
+      "model": "모델",
+      "usage": "사용량",
+      "input": "입력",
+      "output": "출력",
+      "cacheRead": "캐시 읽기",
+      "cacheWrite": "캐시 쓰기",
+      "maxInput": "최대 입력 토큰"
+    }
+  },
+  "AiUsageOverview": {
+    "title": "AI 사용량 점유율",
+    "period": "OpenRouter 토큰 기준, {start} ~ {end}",
+    "companies": "회사별 점유율",
+    "totalLabel": "OpenRouter 전체 토큰",
+    "other": "기타",
+    "models": "많이 쓰인 모델 상위 {count}개",
+    "more": "전체 순위와 가격 보기",
+    "freeNote": "회사별 점유율에는 무료 모델의 토큰도 들어가고, 모델 순위에서는 무료 모델을 뺐습니다. 비중은 모두 같은 기간 OpenRouter 전체 토큰 수 대비입니다.",
+    "noUsage": "아직 사용량 데이터가 없습니다."
+  },
+  "AiCalculator": {
+    "title": "AI 비용 계산기",
+    "intro": "직업을 고르면 하루 사용량 추정값이 채워집니다. 숫자를 고치면 모델마다 한 달 API 비용과 월급 대비 비중을 바로 계산하고, 구독 요금제 요금과도 견줘 볼 수 있습니다.",
+    "inputTitle": "사용량",
+    "jobLabel": "직업",
+    "jobs": {
+      "office": "사무직",
+      "developer": "개발자",
+      "student": "학생",
+      "writer": "작가·마케터",
+      "light": "가끔 쓰는 사람"
+    },
+    "jobNote": "직업별 값은 대략의 추정치입니다. 칸을 비우거나 직업을 다시 누르면 추정값으로 돌아갑니다.",
+    "requests": "하루 요청 수",
+    "inputTokens": "요청당 입력 토큰",
+    "outputTokens": "요청당 출력 토큰",
+    "days": "한 달 사용 일수",
+    "pay": "월 실수령액 ({currency})",
+    "payHint": "넣으면 월급 대비 비중을 함께 보입니다.",
+    "resultTitle": "API로 쓸 때 한 달 예상 비용",
+    "monthlyTokens": "한 달 토큰",
+    "tokenSplit": "입력 {input} / 출력 {output}",
+    "cheapest": "가장 싼 모델",
+    "priciest": "가장 비싼 모델",
+    "ofPay": "월급의 {share}",
+    "listLabel": "모델별 한 달 비용 (싼 순서)",
+    "noPrices": "아직 가격 데이터가 없습니다.",
+    "formulaNote": "한 달 비용 = 사용 일수 × 하루 요청 수 × (입력 토큰 × 입력 가격 + 출력 토큰 × 출력 가격)이며, 가격은 모델을 만든 회사의 공식 API 가격(LiteLLM 가격표 기준)입니다.",
+    "scopeNote": "캐시 할인, 무료 사용량, 세금은 넣지 않았습니다.",
+    "rateNote": "금액은 환율 1달러 = {rate} 기준으로 바꾼 대략의 값입니다.",
+    "plansTitle": "구독 요금제로 쓸 때 한 달 요금",
+    "plansList": "요금제별 한 달 요금 (싼 순서)",
+    "plansNote": "사용량과 관계없이 매달 내는 금액이며, 요금제마다 사용 한도가 다릅니다. 미국에서 월 결제할 때의 가격이라 나라마다 현지 가격이 다를 수 있고, 세금이 따로 붙을 수 있습니다. DeepSeek은 공식 페이지에 유료 구독 요금제가 없어 넣지 않았습니다.",
+    "plansSource": "각 회사 공식 페이지에서 확인한 가격입니다(확인일 {date}). 요금제 이름을 누르면 그 페이지가 열립니다."
+  },
+  "SiteFooter": {
+    "sources": "출처",
+    "koreaexim": "한국수출입은행",
+    "eia": "미국 에너지정보청(EIA)",
+    "litellm": "AI 가격: LiteLLM",
+    "chart": "차트: TradingView",
+    "openrouter": "AI 사용량: <source>OpenRouter</source> (<license>CC BY 4.0</license>, 30일 합계로 가공)",
+    "lastCollected": "마지막 수집",
+    "jobs": {
+      "fx": "환율",
+      "oil": "유가",
+      "ai": "AI 가격",
+      "ai-usage": "AI 사용량"
+    },
+    "never": "기록 없음"
+  }
+}

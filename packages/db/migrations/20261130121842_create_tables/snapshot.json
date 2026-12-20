@@ -1,0 +1,1567 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e8e28be8-dc62-4b27-b36a-8dab8ad9fab3",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_groups"
+      ],
+      "writes": [
+        "s|tbl|public.tb_part_groups",
+        "n|tbl|public.tb_part_groups",
+        "e|tbl|public.tb_part_groups",
+        "n|rel|public.tb_part_groups",
+        "n|type|public.tb_part_groups",
+        "n|rel|public.tb_part_groups_pk",
+        "n|rel|public.tb_part_groups_category_slug_uk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_skus"
+      ],
+      "writes": [
+        "s|tbl|public.tb_part_skus",
+        "n|tbl|public.tb_part_skus",
+        "e|tbl|public.tb_part_skus",
+        "n|rel|public.tb_part_skus",
+        "n|type|public.tb_part_skus",
+        "n|rel|public.tb_part_skus_pk",
+        "n|rel|public.tb_part_skus_naver_product_id_uk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_collector_runs"
+      ],
+      "writes": [
+        "s|tbl|public.tb_collector_runs",
+        "n|tbl|public.tb_collector_runs",
+        "e|tbl|public.tb_collector_runs",
+        "n|rel|public.tb_collector_runs",
+        "n|type|public.tb_collector_runs",
+        "n|rel|public.tb_collector_runs_pk",
+        "n|rel|public.tb_collector_runs_job_slot_at_uk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_price_observations"
+      ],
+      "writes": [
+        "s|tbl|public.tb_price_observations",
+        "n|tbl|public.tb_price_observations",
+        "e|tbl|public.tb_price_observations",
+        "n|rel|public.tb_price_observations",
+        "n|type|public.tb_price_observations",
+        "n|rel|public.tb_price_observations_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_category_daily_indexes"
+      ],
+      "writes": [
+        "s|tbl|public.tb_category_daily_indexes",
+        "n|tbl|public.tb_category_daily_indexes",
+        "e|tbl|public.tb_category_daily_indexes",
+        "n|rel|public.tb_category_daily_indexes",
+        "n|type|public.tb_category_daily_indexes",
+        "n|rel|public.tb_category_daily_indexes_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_daily_prices"
+      ],
+      "writes": [
+        "s|tbl|public.tb_group_daily_prices",
+        "n|tbl|public.tb_group_daily_prices",
+        "e|tbl|public.tb_group_daily_prices",
+        "n|rel|public.tb_group_daily_prices",
+        "n|type|public.tb_group_daily_prices",
+        "n|rel|public.tb_group_daily_prices_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_slot_prices"
+      ],
+      "writes": [
+        "s|tbl|public.tb_group_slot_prices",
+        "n|tbl|public.tb_group_slot_prices",
+        "e|tbl|public.tb_group_slot_prices",
+        "n|rel|public.tb_group_slot_prices",
+        "n|type|public.tb_group_slot_prices",
+        "n|rel|public.tb_group_slot_prices_pk"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tb_part_skus",
+        "tb_part_skus_group_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.tb_part_skus_group_id_idx",
+        "n|idx|public.tb_part_skus_group_id_idx",
+        "e|idx|public.tb_part_skus_group_id_idx",
+        "n|rel|public.tb_part_skus_group_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.tb_part_skus",
+        "n|sch|public",
+        "n|col|public.tb_part_skus.group_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tb_group_slot_prices",
+        "tb_group_slot_prices_run_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.tb_group_slot_prices_run_id_idx",
+        "n|idx|public.tb_group_slot_prices_run_id_idx",
+        "e|idx|public.tb_group_slot_prices_run_id_idx",
+        "n|rel|public.tb_group_slot_prices_run_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_slot_prices",
+        "n|sch|public",
+        "n|col|public.tb_group_slot_prices.run_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_part_skus"
+      ],
+      "writes": [
+        "s|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "n|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "e|fk|public.tb_part_skus.tb_part_skus_group_id_fk",
+        "n|con|public.tb_part_skus.tb_part_skus_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_part_skus",
+        "n|sch|public",
+        "n|tbl|public.tb_part_groups",
+        "n|sch|public",
+        "n|col|public.tb_part_skus.group_id",
+        "n|col|public.tb_part_groups.id",
+        "e|uniqueness|public.tb_part_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_price_observations"
+      ],
+      "writes": [
+        "s|fk|public.tb_price_observations.tb_price_observations_run_id_fk",
+        "n|fk|public.tb_price_observations.tb_price_observations_run_id_fk",
+        "e|fk|public.tb_price_observations.tb_price_observations_run_id_fk",
+        "n|con|public.tb_price_observations.tb_price_observations_run_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_price_observations",
+        "n|sch|public",
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_price_observations.run_id",
+        "n|col|public.tb_collector_runs.id",
+        "e|uniqueness|public.tb_collector_runs.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_price_observations"
+      ],
+      "writes": [
+        "s|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "n|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "e|fk|public.tb_price_observations.tb_price_observations_sku_id_fk",
+        "n|con|public.tb_price_observations.tb_price_observations_sku_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_price_observations",
+        "n|sch|public",
+        "n|tbl|public.tb_part_skus",
+        "n|sch|public",
+        "n|col|public.tb_price_observations.sku_id",
+        "n|col|public.tb_part_skus.id",
+        "e|uniqueness|public.tb_part_skus.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_daily_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "n|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "e|fk|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk",
+        "n|con|public.tb_group_daily_prices.tb_group_daily_prices_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_daily_prices",
+        "n|sch|public",
+        "n|tbl|public.tb_part_groups",
+        "n|sch|public",
+        "n|col|public.tb_group_daily_prices.group_id",
+        "n|col|public.tb_part_groups.id",
+        "e|uniqueness|public.tb_part_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_slot_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "n|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "e|fk|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk",
+        "n|con|public.tb_group_slot_prices.tb_group_slot_prices_group_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_slot_prices",
+        "n|sch|public",
+        "n|tbl|public.tb_part_groups",
+        "n|sch|public",
+        "n|col|public.tb_group_slot_prices.group_id",
+        "n|col|public.tb_part_groups.id",
+        "e|uniqueness|public.tb_part_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tb_group_slot_prices"
+      ],
+      "writes": [
+        "s|fk|public.tb_group_slot_prices.tb_group_slot_prices_run_id_fk",
+        "n|fk|public.tb_group_slot_prices.tb_group_slot_prices_run_id_fk",
+        "e|fk|public.tb_group_slot_prices.tb_group_slot_prices_run_id_fk",
+        "n|con|public.tb_group_slot_prices.tb_group_slot_prices_run_id_fk"
+      ],
+      "reads": [
+        "n|tbl|public.tb_group_slot_prices",
+        "n|sch|public",
+        "n|tbl|public.tb_collector_runs",
+        "n|sch|public",
+        "n|col|public.tb_group_slot_prices.run_id",
+        "n|col|public.tb_collector_runs.id",
+        "e|uniqueness|public.tb_collector_runs.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "tb_part_groups",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_part_skus",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_collector_runs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_price_observations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_category_daily_indexes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_group_daily_prices",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tb_group_slot_prices",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tb_part_groups_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "search_query",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tb_part_skus_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "group_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "naver_product_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "brand",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "maker",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "first_seen_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "last_seen_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tb_collector_runs_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "job",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "slot_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "attempt",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "api_calls",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "started_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "finished_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "error",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "run_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "sku_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "lprice",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "price_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "index_value",
+      "type": "numeric(12,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "group_count",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "group_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "price_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "open_price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "high_price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "low_price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "close_price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "slot_count",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "group_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "slot_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "run_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "sku_count",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "created_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "updated_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_USER",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "tb_part_skus_group_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "group_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "tb_group_slot_prices_run_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "tb_part_skus_group_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "group_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_part_groups",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "tb_price_observations_run_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_collector_runs",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "tb_price_observations_sku_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "sku_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_part_skus",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "tb_group_daily_prices_group_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "group_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_part_groups",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "tb_group_slot_prices_group_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "group_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_part_groups",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "tb_group_slot_prices_run_id_fk",
+      "nameExplicit": true,
+      "columns": [
+        "run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tb_collector_runs",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "tb_part_groups_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "tb_part_skus_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "tb_collector_runs_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "tb_price_observations_pk",
+      "columns": [
+        "run_id",
+        "sku_id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "tb_category_daily_indexes_pk",
+      "columns": [
+        "category",
+        "price_date"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_daily_prices",
+      "name": "tb_group_daily_prices_pk",
+      "columns": [
+        "group_id",
+        "price_date"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_group_slot_prices",
+      "name": "tb_group_slot_prices_pk",
+      "columns": [
+        "group_id",
+        "slot_at"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "tb_part_groups_category_slug_uk",
+      "nameExplicit": true,
+      "columns": [
+        "category",
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "tb_part_skus_naver_product_id_uk",
+      "nameExplicit": true,
+      "columns": [
+        "naver_product_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "tb_collector_runs_job_slot_at_uk",
+      "nameExplicit": true,
+      "columns": [
+        "job",
+        "slot_at"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "tb_part_groups_category_ck",
+      "value": "\"category\" in ('cpu', 'gpu', 'mainboard', 'ram', 'ssd', 'psu', 'cooler', 'case')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_groups",
+      "name": "tb_part_groups_slug_ck",
+      "value": "\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_part_skus",
+      "name": "tb_part_skus_status_ck",
+      "value": "\"status\" in ('pending', 'active', 'excluded')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "tb_collector_runs_job_ck",
+      "value": "\"job\" in ('ram', 'parts')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_collector_runs",
+      "name": "tb_collector_runs_status_ck",
+      "value": "\"status\" in ('running', 'succeeded', 'failed')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_price_observations",
+      "name": "tb_price_observations_lprice_ck",
+      "value": "\"lprice\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tb_category_daily_indexes",
+      "name": "tb_category_daily_indexes_category_ck",
+      "value": "\"category\" in ('cpu', 'gpu', 'mainboard', 'ram', 'ssd', 'psu', 'cooler', 'case')",
+      "entityType": "checks"
+    }
+  ]
+}
