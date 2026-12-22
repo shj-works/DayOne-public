@@ -75,7 +75,7 @@ export function CostCalculator({ models, localRate }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-labelledby="calculator-input" className="flex flex-col gap-4 rounded-lg border p-4">
+      <section aria-labelledby="calculator-input" className="card-surface flex flex-col gap-4 p-4">
         <h2 id="calculator-input" className="font-semibold">
           {t("inputTitle")}
         </h2>
@@ -260,7 +260,7 @@ type StatTileProps = { label: string; value: string; detail: string };
 // 결과 위의 숫자 칸 하나. 이름, 큰 값, 작은 글씨 설명 순서다.
 function StatTile({ label, value, detail }: StatTileProps) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border p-4">
+    <div className="card-surface flex flex-col gap-1 p-4">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
       <dd className="truncate text-xs text-muted-foreground">{detail}</dd>
@@ -285,7 +285,7 @@ type CostListProps = { id: string; title: string; items: CostItem[] };
 // 금액 목록 하나(모델별 API 비용, 요금제별 요금). 줄마다 이름과 회사, 금액과 월급 대비 비중, 막대를 보인다.
 function CostList({ id, title, items }: CostListProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4">
+    <div className="card-surface flex flex-col gap-3 p-4">
       <h3 id={id} className="text-sm text-muted-foreground">
         {title}
       </h3>

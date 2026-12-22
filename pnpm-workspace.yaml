@@ -5,8 +5,11 @@ packages:
 # 의존성 설치 스크립트 허용 여부. false 는 실행하지 않음.
 # sharp, unrs-resolver 는 create-next-app 16.4.6 이 apps/web 에 따로 만든 설정을 루트로 옮긴 것.
 # @parcel/watcher, @swc/core 는 next-intl 메시지 추출 기능이 쓴다. 운영체제별 바이너리가 따로 설치되므로 스크립트(바이너리 확인, 소스 빌드)가 할 일이 없다.
+# onnxruntime-node, protobufjs 는 @huggingface/transformers 가 데려온다. 스크립트는 리눅스 CUDA 파일 받기와 버전 경고 출력뿐이라 CPU 로 돌리는 데 필요 없다.
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
+  onnxruntime-node: false
+  protobufjs: false
   sharp: false
   unrs-resolver: false

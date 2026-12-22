@@ -1,6 +1,7 @@
 # DayOne
 
 환율, 국제유가, AI 모델 토큰 가격을 매일 모아서 보여 주는 사이트입니다.
+AI 실험실에서는 AI 가 글을 조각으로 나누고 다음 조각을 고르는 과정을 브라우저에서 직접 해 볼 수 있습니다.
 기획부터 배포, 운영까지 혼자 하고 있습니다.
 
 https://dayone-two-sable.vercel.app
@@ -14,6 +15,7 @@ https://dayone-two-sable.vercel.app
 - AI 모델 가격: 모델별 토큰 가격 표와 OpenRouter 사용량 순위
 - AI 비용 계산기: 직업별 사용량으로 모델별 한 달 비용과 월급 대비 비율을 계산하고, 구독 요금제와 비교
 - 환율 계산기: 매매기준율로 환산하고, 원화를 거쳐 교차 환산. 금액과 통화가 주소에 남아서 링크로 공유할 수 있음
+- AI 실험실: 토큰 쪼개기(같은 문장을 네 언어로 쪼갠 비교, 직접 쪼개 보기), 다음 조각 맞히기(AI 보다 먼저 맞히기, 내 문장으로 해 보기), AI 마을(AI 모델마다 주민 한 명인 3D 마을)
 
 이 밖에 4개 언어(한국어, English, 日本語, 中文)를 지원하고, 언어마다 글꼴을 따로 씁니다. 구글 로그인을 붙였고, PWA 로 설치할 수 있습니다.
 
@@ -23,6 +25,8 @@ https://dayone-two-sable.vercel.app
 |---|---|
 | 웹 | Next.js 16 (App Router, Cache Components), React 19, React Compiler, TypeScript |
 | UI | Tailwind CSS 4, shadcn (Base UI), lightweight-charts, nuqs |
+| 브라우저 AI | Transformers.js 4.3 (WebGPU, Web Worker), @huggingface/tokenizers |
+| 3D | three.js, @pixiv/three-vrm (VRM 아바타) |
 | 다국어 | next-intl 4 |
 | DB | PostgreSQL 17 (Neon), Drizzle ORM 1.0 rc |
 | 로그인 | Better Auth (구글, DB 세션) |
@@ -52,10 +56,22 @@ DB 접속 계정은 셋으로 나눴습니다. 테이블 주인 계정은 마이
 | 브렌트유, WTI 현물 가격 | U.S. Energy Information Administration (EIA) |
 | AI 모델 가격 | LiteLLM (MIT License) |
 | AI 모델 사용량 순위 | OpenRouter |
+| 토큰 쪼개기 토크나이저 | Qwen/Qwen3.5-0.8B (Apache-2.0), Hugging Face |
+| 다음 조각 확률 모델 | onnx-community/Qwen3.5-0.8B-Text-ONNX, Hugging Face |
 
 지표는 출처의 이용 조건부터 확인하고 정했습니다. 수출입은행 환율은 이용 범위에 제한이 없고, EIA 데이터는 퍼블릭 도메인입니다. 주가지수와 금 시세도 넣으려 했지만, 찾은 출처들이 재배포를 막고 있어서 뺐습니다.
 
 ## 변경 이력
+
+### v0.7 AI 실험실
+
+- 머리말, 왼쪽 메뉴, 홈 카드를 2차 시안에 맞춰 바꿈 (둥근 메뉴 판, 2열 카드, 큰 차트)
+- 왼쪽 메뉴에 AI 실험실 추가. Vercel 에는 GPU 가 없어서 계산은 방문자 브라우저의 Web Worker 에서 함. 큰 파일은 받기 단추를 누를 때만 받음
+- 토큰 쪼개기: 같은 문장을 네 언어로 쪼갠 결과를 미리 계산해 보여 줌. 토크나이저 파일(12.8MB)을 받으면 직접 넣은 문장을 쪼개 볼 수 있음
+- 다음 조각 맞히기: Qwen3.5-0.8B 가 매긴 다음 조각 후보 8개와 확률을 미리 계산해 두고, AI 보다 먼저 맞혀 보게 함
+- 내 문장으로 해 보기: 모델 파일(약 490MB)과 실행 파일(약 27MB)을 받아 WebGPU 로 직접 계산. 넣은 문장은 어디에도 보내지 않음. WebGPU 나 f16 을 쓸 수 없는 브라우저에서는 안내만 보임
+- 다른 화면으로 옮기면 워커를 끝내 그래픽 메모리를 비우고, 돌아오면 브라우저에 저장해 둔 파일로 다시 준비함
+- AI 마을: AI 모델 하나를 마을 주민 한 명으로 만든 3D 화면. 먼저 카나(kanana-1.5-2.1b, 카카오)와 미디(Midm-2.0-Mini, KT)가 이사 옴. 머리와 윗옷은 모델을 만든 회사의 대표 색. 마을 보기 단추를 누를 때만 VRoid Studio 로 만든 캐릭터 파일(3.6MB)을 받아 three.js 로 그리고, 다른 화면으로 옮기면 그래픽 메모리를 비움
 
 ### v0.6 디자인 개편
 

@@ -31,7 +31,7 @@ export async function IndicatorCards({ locale, summaries, activeCode }: Props) {
                 prefetch={true}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col gap-1 rounded-lg border p-3 transition-colors hover:bg-muted",
+                  "card-surface flex h-full flex-col gap-1 p-3 transition-colors hover:bg-muted",
                   active && "border-foreground",
                 )}
               >

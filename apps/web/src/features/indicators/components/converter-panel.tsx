@@ -39,7 +39,7 @@ export function ConverterPanel({ rates }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded-lg border p-4">
+      <div className="card-surface flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <span id={fromId} className="text-sm text-muted-foreground">
             {t("fromLabel")}
@@ -70,7 +70,7 @@ export function ConverterPanel({ rates }: Props) {
         <h2 id="converter-result" className="font-semibold">
           {t("resultTitle")}
         </h2>
-        <ul aria-labelledby="converter-result" className="flex flex-col divide-y rounded-lg border">
+        <ul aria-labelledby="converter-result" className="card-surface flex flex-col divide-y">
           {targets.map((currency) => {
             const value = convert(amount, query.from, currency, rates);
             return (

@@ -14,3 +14,14 @@ required by the GitHub Terms of Service.
 서비스, 제품에 사용할 수 없습니다.
 공개 저장소는 열람용이며, GitHub 이용약관이 정한 범위의 열람과
 fork 만 허용됩니다.
+
+The avatar files in apps/web/public/village/ were made with VRoid Studio.
+The VRoid Studio preset parts in them are © pixiv Inc. and are used under
+the VRoid Studio Terms of Use and Guidelines
+(https://vroid.com/en/studio/guidelines). The copyright notice above does
+not apply to those preset parts.
+
+apps/web/public/village/ 의 아바타 파일은 VRoid Studio 로 만들었습니다.
+그 안의 VRoid Studio 프리셋 파츠의 저작권은 pixiv Inc. 에 있으며,
+VRoid Studio 이용약관과 가이드라인에 따라 사용합니다.
+위 저작권 표시는 그 프리셋 파츠에는 적용되지 않습니다.

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import type { Locale } from "next-intl";
-import { AI_MENU, HOME_HREF, INDICATOR_MENU } from "@/components/layout/site-menu";
+import { AI_MENU, HOME_HREF, INDICATOR_MENU, LAB_MENU } from "@/components/layout/site-menu";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
@@ -13,6 +13,7 @@ const PAGE_HREFS = [
     ...(converterHref === null ? [] : [converterHref]),
   ]),
   ...AI_MENU.map(({ href }) => href),
+  ...LAB_MENU.map(({ href }) => href),
 ];
 
 // 검색 엔진에 알리는 화면 목록. /sitemap.xml 로 나간다.

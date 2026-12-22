@@ -1,13 +1,19 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { NEXT_TOKEN_MODEL_URL } from "@/features/ai-lab/next-token-source";
+import { TOKENIZER_MODEL_URL } from "@/features/ai-lab/tokenizer-source";
 import { getLastCollectedAt, SHOWN_JOBS } from "@/features/collector-runs/data";
 
 // 데이터 출처. 차트 라이브러리(TradingView Lightweight Charts)도 출처 링크를 보이라는 조건이 있어 함께 적는다.
 // AI 가격은 LiteLLM 가격표(MIT 라이선스)에서 받으므로 그 저장소를 출처로 적는다.
+// 토큰 쪼개기는 Qwen3.5-0.8B 의 토크나이저 파일을 받아 쓰므로 그 모델 저장소를 출처로 적는다.
+// 다음 조각 맞히기는 그 모델을 ONNX 로 바꾼 저장소의 파일로 확률을 미리 계산했으므로 그 저장소도 출처로 적는다.
 const SOURCES = [
   { key: "koreaexim", href: "https://www.koreaexim.go.kr" },
   { key: "eia", href: "https://www.eia.gov" },
   { key: "litellm", href: "https://github.com/BerriAI/litellm" },
+  { key: "qwen", href: TOKENIZER_MODEL_URL },
+  { key: "qwenOnnx", href: NEXT_TOKEN_MODEL_URL },
   { key: "chart", href: "https://www.tradingview.com" },
 ] as const;
 

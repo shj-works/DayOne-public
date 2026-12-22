@@ -22,6 +22,12 @@
     "aiItems": {
       "prices": "模型价格",
       "calculator": "费用计算器"
+    },
+    "lab": "AI 实验室",
+    "labItems": {
+      "tokenizer": "Token 切分",
+      "nextToken": "猜下一个 Token",
+      "village": "AI 小镇"
     }
   },
   "Home": {
@@ -151,11 +157,129 @@
     "plansNote": "这是与使用量无关、每月固定支付的金额，各套餐的使用上限不同。价格为在美国按月付费时的价格，各国当地价格可能不同，且可能另行加收税费。DeepSeek 官网未列出付费订阅套餐，因此未收录。",
     "plansSource": "价格来自各公司官方页面(确认日期 {date})。点击套餐名称即可打开该页面。"
   },
+  "Tokenizer": {
+    "title": "Token 切分",
+    "intro": "AI 并不是逐字阅读文字，而是先把文字切成叫作 Token 的小块，再换成编号来读。意思相同的句子，在不同语言里的 Token 数量也不同，AI 的使用费用也按 Token 数量计算。",
+    "compareTitle": "用四种语言切分同一句话",
+    "compareNote": "用 Qwen3.5-0.8B 分词器预先切分同一句话的结果。每个方框是一个 Token，下面的小数字是模型接收的 Token 编号。␣ 表示空格。",
+    "counts": "{chars} 个字符，{tokens} 个 Token",
+    "chipsLabel": "Token",
+    "kinds": {
+      "split": "一个字符被切成多个 Token",
+      "special": "特殊 Token(模型预留的标记)"
+    },
+    "playTitle": "亲手切分试试",
+    "playNote": "输入任意文字，就能马上看到切分后的 Token。输入的文字只在这个浏览器里切分，不会发送到任何地方。",
+    "loadNote": "开始前需要从 Hugging Face 下载一次分词器文件({size})。文件会保存在浏览器中，下次可以直接打开。",
+    "loadButton": "下载并开始",
+    "progressLabel": "正在下载分词器文件",
+    "loading": "正在下载 {loaded} / {total}",
+    "preparing": "正在准备下载的文件。",
+    "loadError": "无法下载分词器文件。请检查网络连接后重试。",
+    "retry": "重试",
+    "examplesLabel": "示例",
+    "exampleLabels": {
+      "numbers": "日期和数字",
+      "rare": "生僻字",
+      "code": "代码"
+    },
+    "examples": {
+      "numbers": "2026年12月20日",
+      "rare": "饕餮",
+      "code": "const total = price * 1.1;"
+    },
+    "inputLabel": "要切分的文字(最多 {max, number} 个字符)",
+    "statChars": "字符数",
+    "statTokens": "Token 数",
+    "encodeError": "无法切分这段文字。请稍作修改后再输入。",
+    "empty": "输入文字后，Token 会显示在这里。",
+    "markNote": "␣ 表示空格，\\n 表示换行，\\t 表示制表符，以 U+ 开头的是看不见的字符的编码。"
+  },
+  "NextToken": {
+    "title": "猜下一个 Token",
+    "intro": "AI 并不是一次写完一整段文字。它会看着目前为止的文字，给接下来可能出现的每个 Token 打上概率，选一个接上，然后再从头重复这个过程。来猜猜 AI 会选哪个 Token 吧。",
+    "gameTitle": "抢在 AI 之前猜",
+    "note": "这是 Qwen3.5-0.8B 模型把示例句子一个 Token 一个 Token 往下写的记录。每次都让它选概率最高的 Token 并预先算好，所以无需下载文件即可直接查看。",
+    "examplesLabel": "示例",
+    "exampleLabels": {
+      "pattern": "接着规律写",
+      "hint": "根据提示回答",
+      "story": "故事开头"
+    },
+    "progress": "第 {current} / {total} 个 Token",
+    "score": "猜中 {correct} / {count}",
+    "sentenceLabel": "目前为止的句子",
+    "unknown": "尚未知道的下一个 Token",
+    "generatedLegend": "AI 接着写的 Token",
+    "question": "AI 接下来会接上哪个 Token？",
+    "choicesLabel": "选项",
+    "partial": "字符的一部分",
+    "skip": "不知道，看答案",
+    "correct": "猜对了。AI 也给这个 Token 打了最高的概率。",
+    "wrong": "可惜。AI 打出最高概率的 Token 在下方条形的最上面。",
+    "skipped": "AI 选的 Token 在下方条形的最上面。",
+    "barsLabel": "下一个 Token 的概率",
+    "modelPick": "AI 的选择",
+    "myPick": "我的选择",
+    "rest": "其他 Token",
+    "under": "低于 {value}",
+    "barsNote": "这是 AI 打出较高概率的 8 个 Token。其余所有 Token 的概率合并在“其他 Token”里。实际的聊天 AI 被设置为偶尔也选概率较低的 Token，所以同一个问题的回答也会略有不同。",
+    "next": "下一个 Token",
+    "done": "{count} 个 Token 已全部写完，其中猜中 {correct} 个。",
+    "restart": "从头再来",
+    "partialNote": "字符的一部分: 一个字符被切成多个 Token 时，这个 Token 只装着其中一部分，单独无法成字，所以显示为 �。和前后的 Token 合在一起才成为字符。",
+    "markNote": "␣ 表示空格，\\n 表示换行，\\t 表示制表符，以 U+ 开头的是看不见的字符的编码。"
+  },
+  "NextTokenLive": {
+    "title": "用自己的句子试试",
+    "note": "同一个 Qwen3.5-0.8B 模型会在这个浏览器里读取你输入的句子，计算下一个 Token 的概率。点击候选项，就会把它接在句子后面并重新计算。输入的句子不会发送到任何地方。",
+    "checking": "正在检查这个浏览器能否运行模型。",
+    "unsupported": "这个浏览器或图形设备无法运行模型。请在支持 WebGPU 和 16 位计算的浏览器(如电脑上的最新版 Chrome、Edge)中打开。上面预先算好的示例现在也可以试。",
+    "loadNote": "开始前需要从 Hugging Face 下载模型文件({size})，并从 jsDelivr 下载运行文件({runtime})。文件会保存在浏览器中供下次使用，但浏览器存储空间不足时可能需要重新下载。文件较大，建议使用 Wi-Fi 下载。",
+    "loadButton": "下载并开始",
+    "progressLabel": "正在下载模型文件",
+    "loading": "正在下载 {loaded} / {total}",
+    "preparing": "正在准备运行模型。第一次还会在这时下载运行文件，所以会多花一点时间。",
+    "leaveNote": "如果在准备完成前切换到其他页面，未下载完的文件会在返回后从头重新下载。",
+    "loadError": "未能准备好模型。请检查网络连接后重试。如果一直不行，可能是这个浏览器或图形设备无法运行模型。",
+    "retry": "重试",
+    "inputLabel": "起始句子(最多 {max, number} 个字符)",
+    "initialText": "今天的午饭是",
+    "submit": "计算下一个 Token",
+    "computing": "正在计算下一个 Token。",
+    "predictError": "计算失败。请再点一次“计算下一个 Token”。如果一直不行，请刷新页面。",
+    "addHint": "点击候选项，就会把它接在句子后面，并重新计算再下一个 Token。",
+    "pickedLegend": "我点击接上的 Token"
+  },
+  "Village": {
+    "title": "AI 小镇",
+    "intro": "我们把每个小型 AI 模型做成了一位小镇居民。头发和上衣的颜色是开发该模型的公司的品牌色。目前先有两位居民入住，之后会陆续增加。",
+    "loadNote": "点击按钮后，将下载 3D 角色文件({size})并在此浏览器中绘制。",
+    "loadButton": "参观小镇",
+    "progressLabel": "正在下载角色文件",
+    "loading": "正在下载 {loaded} / {total}",
+    "preparing": "正在把居民安置到小镇里。",
+    "loadError": "无法加载小镇。请检查网络连接后重试。如果仍然失败，可能是此浏览器或图形设备不支持 3D 图形(WebGL 2)。",
+    "retry": "重试",
+    "residentsLabel": "小镇居民",
+    "residents": {
+      "kana": {
+        "name": "卡娜",
+        "company": "Kakao"
+      },
+      "midi": {
+        "name": "米迪",
+        "company": "KT"
+      }
+    }
+  },
   "SiteFooter": {
     "sources": "数据来源",
     "koreaexim": "韩国进出口银行",
     "eia": "美国能源信息署(EIA)",
     "litellm": "AI 价格: LiteLLM",
+    "qwen": "分词器: Qwen3.5-0.8B",
+    "qwenOnnx": "下一个 Token 的概率: Qwen3.5-0.8B (ONNX)",
     "chart": "图表: TradingView",
     "openrouter": "AI 使用量: <source>OpenRouter</source> (<license>CC BY 4.0</license>，已加工为 30 天合计)",
     "lastCollected": "最近采集",

@@ -1,4 +1,6 @@
 import { AI_CALCULATOR_HREF, AI_PRICES_HREF } from "@/features/ai/models";
+import { LAB_NEXT_TOKEN_HREF, LAB_TOKENIZER_HREF } from "@/features/ai-lab/lab";
+import { VILLAGE_HREF } from "@/features/ai-village/village";
 import { FX_CONVERTER_HREF } from "@/features/indicators/converter";
 import { INDICATOR_GROUPS, indicatorHref } from "@/features/indicators/indicators";
 
@@ -18,4 +20,11 @@ export const INDICATOR_MENU = INDICATOR_GROUPS.map(({ category, codes }) => ({
 export const AI_MENU = [
   { key: "prices", href: AI_PRICES_HREF },
   { key: "calculator", href: AI_CALCULATOR_HREF },
+] as const;
+
+// 왼쪽 메뉴의 AI 실험실 묶음. 이름은 messages 네 언어의 SiteNav.labItems 에 있다. ko.json 에 빠지면 타입 검사에서 걸린다.
+export const LAB_MENU = [
+  { key: "tokenizer", href: LAB_TOKENIZER_HREF },
+  { key: "nextToken", href: LAB_NEXT_TOKEN_HREF },
+  { key: "village", href: VILLAGE_HREF },
 ] as const;

@@ -45,7 +45,7 @@ export async function AiUsageRanking({ localRate }: { localRate: LocalRate | nul
         )}
         <p>{t("cacheNote")}</p>
       </div>
-      <div className="relative overflow-x-auto rounded-lg border">
+      <div className="card-surface relative overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-xs text-muted-foreground">
             <tr>

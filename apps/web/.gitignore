@@ -33,6 +33,8 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+# 디자이너가 파일을 받지 않고 pnpm dev 를 하도록 읽기 전용 DB 주소는 커밋한다(SETUP.md 0장).
+!.env.development
 
 # vercel
 .vercel

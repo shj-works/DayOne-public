@@ -117,12 +117,14 @@
   --chart-4: #d28e05;
   --chart-5: #e24d8b;
   --chart-other: #474747;
+  /* 왼쪽 메뉴 색. sidebar 는 메뉴 판, sidebar-accent 는 지금 보는 화면 메뉴의 파란 칸이고 그 위 글자는 sidebar-accent-foreground 다.
+     칸과 글자는 6.7:1 이상이다. 마우스를 올린 메뉴는 sidebar-accent 를 60% 로 깔고 sidebar-foreground 글자를 쓴다(13:1 이상). */
   --sidebar: oklch(0.19 0.035 264);
   --sidebar-foreground: oklch(0.96 0.01 264);
   --sidebar-primary: oklch(0.546 0.245 262.881);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.28 0.04 264);
-  --sidebar-accent-foreground: oklch(0.96 0.01 264);
+  --sidebar-accent: oklch(0.32 0.09 262);
+  --sidebar-accent-foreground: oklch(0.8 0.12 255);
   --sidebar-border: oklch(0.8 0.06 264 / 14%);
   --sidebar-ring: oklch(0.62 0.19 259);
   /* 바탕 빛 두 점의 색. 아래 base 층의 .dark body::before 가 쓴다. */
@@ -152,4 +154,16 @@
       radial-gradient(48rem 32rem at 85% -10%, var(--glow-blue), transparent 70%),
       radial-gradient(36rem 36rem at 105% 60%, var(--glow-orange), transparent 70%);
   }
+}
+
+/* 카드 모양 상자의 공통 모양. 둥근 모서리, 옅은 테두리, 반투명 남색 바탕이다.
+   첫 화면 카드, 지표 화면 카드, 두 계산기의 상자가 모두 이것을 쓰므로 카드 모양은 여기서만 고친다.
+   글자색(muted-foreground 포함)과 차트 1~5번 색은 이 바탕과 바탕 빛이 겹친 곳에서도 기준을 넘는다.
+   tailwind 는 이 클래스를 border, bg, text 유틸리티보다 앞에 두므로, 상자에 따로 붙인 테두리색과 마우스 올림 바탕이 이긴다. */
+@utility card-surface {
+  border-radius: var(--radius-xl);
+  border-width: 1px;
+  border-color: var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
 }

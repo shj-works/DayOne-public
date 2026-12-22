@@ -44,5 +44,5 @@ export function IndicatorSparkline({ series }: Props) {
     return () => chart.remove();
   }, [series]);
 
-  return <div ref={containerRef} aria-hidden="true" className="pointer-events-none h-16" />;
+  return <div ref={containerRef} aria-hidden="true" className="pointer-events-none h-24" />;
 }
