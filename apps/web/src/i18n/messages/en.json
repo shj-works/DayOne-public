@@ -253,7 +253,7 @@
   },
   "Village": {
     "title": "AI Village",
-    "intro": "Each small AI model becomes one villager. Their hair and top are the brand color of the company that made the model. Two villagers have moved in first, and more will follow.",
+    "intro": "Each small AI model becomes one villager. Their hair is the brand color of the model or the company that made it. Three villagers have moved in first, and more will follow.",
     "loadNote": "Press the button to download the 3D character files ({size}) and draw them in this browser.",
     "loadButton": "Visit the village",
     "progressLabel": "Downloading the character files",
@@ -270,6 +270,10 @@
       "midi": {
         "name": "Midi",
         "company": "KT"
+      },
+      "quni": {
+        "name": "Quni",
+        "company": "Alibaba"
       }
     }
   },
