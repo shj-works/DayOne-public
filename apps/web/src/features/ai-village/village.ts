@@ -34,5 +34,5 @@ export const VILLAGE_RESIDENTS = [
   },
 ] as const;
 
-// 마을을 보려고 받는 파일 크기 합(바이트). 단추 위 안내와 받기 막대에 쓴다.
+// 마을을 보려고 받는 파일 크기 합(바이트). 받기 막대와 받는 중 안내에 쓴다.
 export const VILLAGE_DOWNLOAD_BYTES = VILLAGE_RESIDENTS.reduce((sum, { bytes }) => sum + bytes, 0);

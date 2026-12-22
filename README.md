@@ -1,7 +1,7 @@
 # DayOne
 
 환율, 국제유가, AI 모델 토큰 가격을 매일 모아서 보여 주는 사이트입니다.
-AI 실험실에서는 AI 가 글을 조각으로 나누고 다음 조각을 고르는 과정을 브라우저에서 직접 해 볼 수 있습니다.
+AI 실험실의 AI 마을에서는 작은 AI 모델 하나하나를 3D 주민으로 만나 볼 수 있습니다.
 기획부터 배포, 운영까지 혼자 하고 있습니다.
 
 https://dayone-two-sable.vercel.app
@@ -15,7 +15,7 @@ https://dayone-two-sable.vercel.app
 - AI 모델 가격: 모델별 토큰 가격 표와 OpenRouter 사용량 순위
 - AI 비용 계산기: 직업별 사용량으로 모델별 한 달 비용과 월급 대비 비율을 계산하고, 구독 요금제와 비교
 - 환율 계산기: 매매기준율로 환산하고, 원화를 거쳐 교차 환산. 금액과 통화가 주소에 남아서 링크로 공유할 수 있음
-- AI 실험실: 토큰 쪼개기(같은 문장을 네 언어로 쪼갠 비교, 직접 쪼개 보기), 다음 조각 맞히기(AI 보다 먼저 맞히기, 내 문장으로 해 보기), AI 마을(AI 모델마다 주민 한 명인 3D 마을)
+- AI 실험실: AI 마을(AI 모델마다 주민 한 명인 3D 마을)
 
 이 밖에 4개 언어(한국어, English, 日本語, 中文)를 지원하고, 언어마다 글꼴을 따로 씁니다. 구글 로그인을 붙였고, PWA 로 설치할 수 있습니다.
 
@@ -25,7 +25,6 @@ https://dayone-two-sable.vercel.app
 |---|---|
 | 웹 | Next.js 16 (App Router, Cache Components), React 19, React Compiler, TypeScript |
 | UI | Tailwind CSS 4, shadcn (Base UI), lightweight-charts, nuqs |
-| 브라우저 AI | Transformers.js 4.3 (WebGPU, Web Worker), @huggingface/tokenizers |
 | 3D | three.js, @pixiv/three-vrm (VRM 아바타) |
 | 다국어 | next-intl 4 |
 | DB | PostgreSQL 17 (Neon), Drizzle ORM 1.0 rc |
@@ -56,12 +55,16 @@ DB 접속 계정은 셋으로 나눴습니다. 테이블 주인 계정은 마이
 | 브렌트유, WTI 현물 가격 | U.S. Energy Information Administration (EIA) |
 | AI 모델 가격 | LiteLLM (MIT License) |
 | AI 모델 사용량 순위 | OpenRouter |
-| 토큰 쪼개기 토크나이저 | Qwen/Qwen3.5-0.8B (Apache-2.0), Hugging Face |
-| 다음 조각 확률 모델 | onnx-community/Qwen3.5-0.8B-Text-ONNX, Hugging Face |
 
 지표는 출처의 이용 조건부터 확인하고 정했습니다. 수출입은행 환율은 이용 범위에 제한이 없고, EIA 데이터는 퍼블릭 도메인입니다. 주가지수와 금 시세도 넣으려 했지만, 찾은 출처들이 재배포를 막고 있어서 뺐습니다.
 
 ## 변경 이력
+
+### v0.8 AI 마을에 집중
+
+- AI 마을에 들어오면 단추 없이 바로 그림. 캐릭터 파일(5.1MB)은 처음 한 번만 받고, 다시 들어오면 브라우저에 있는 파일을 그대로 써서 약 500바이트만 주고받음
+- 토큰 쪼개기와 다음 조각 맞히기를 내림. 브라우저 AI 라이브러리(Transformers.js)를 빼서 설치 크기가 약 440MB 줄고, 처음 들어올 때 메뉴가 미리 받던 양도 약 11KB 줄어듦
+- 두 기능을 써 본 브라우저에 남아 있던 파일(최대 약 530MB)을 지우는 정리 코드를 넣음
 
 ### v0.7 AI 실험실
 

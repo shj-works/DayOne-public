@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { VillageViewer } from "@/features/ai-village/components/village-viewer";
 
 // AI 마을 화면(/ko/lab/village). AI 모델 하나를 주민 한 명으로 만든 3D 캐릭터를 세워 보인다.
-// 3D 화면(VillageViewer)은 방문자가 단추를 누를 때만 파일과 라이브러리를 받아 그 브라우저 안에서 그린다.
+// 3D 화면(VillageViewer)은 화면에 들어오면 바로 파일과 라이브러리를 받아 그 브라우저 안에서 그린다.
 export default async function LabVillagePage() {
   const t = await getTranslations("Village");
 

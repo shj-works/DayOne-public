@@ -11,6 +11,7 @@ import type { Locale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { LabCacheCleanup } from "@/components/layout/lab-cache-cleanup";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteSidebar } from "@/components/layout/site-sidebar";
@@ -77,6 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // 머리말 아래는 왼쪽 메뉴 패널과 오른쪽 본문 칸으로 나뉘고, 꼬리말은 본문 칸 맨 아래에 붙는다.
 // Analytics 는 Vercel Web Analytics 로 페이지 방문을 보낸다. Vercel 대시보드에서 Analytics 를 켜 둬야 수집된다.
 // 화면은 어두운 남색 테마로 고정한다(html 의 dark). 밝은 테마로 바꾸는 단추는 나중에 붙인다.
+// LabCacheCleanup 은 내린 AI 실험실 두 기능(토큰 쪼개기, 다음 조각 맞히기)이 방문자 브라우저에 남긴 파일을 지운다.
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const fontClassName = [geistSans.variable, geistMono.variable, cjkFontVariable[locale]]
@@ -99,6 +101,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           </NuqsAdapter>
         </NextIntlClientProvider>
         <Analytics />
+        <LabCacheCleanup />
       </body>
     </html>
   );
