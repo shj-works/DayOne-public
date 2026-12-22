@@ -6,6 +6,9 @@
   "LocaleSwitcher": {
     "label": "Select language"
   },
+  "InfoTip": {
+    "label": "More info"
+  },
   "UserMenu": {
     "signIn": "Sign in",
     "signOut": "Sign out"
@@ -66,7 +69,6 @@
   },
   "FxConverter": {
     "title": "Currency converter",
-    "intro": "Pick a currency and enter an amount to see it in the other currencies right away.",
     "fromLabel": "Convert from",
     "amount": "Amount ({currency})",
     "resultTitle": "In other currencies",
@@ -157,7 +159,8 @@
   },
   "Village": {
     "title": "AI Village",
-    "intro": "Each small AI model becomes one villager. Their hair is the brand color of the model or the company that made it. Three villagers have moved in first, and more will follow.",
+    "intro": "Each small AI model becomes one villager.",
+    "introMore": "Their hair is the brand color of the model or the company that made it. Three villagers have moved in first, and more will follow.",
     "progressLabel": "Downloading the character files",
     "loading": "Downloading {loaded} / {total}",
     "preparing": "Placing the villagers in the village.",

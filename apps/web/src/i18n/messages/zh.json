@@ -6,6 +6,9 @@
   "LocaleSwitcher": {
     "label": "选择语言"
   },
+  "InfoTip": {
+    "label": "查看说明"
+  },
   "UserMenu": {
     "signIn": "登录",
     "signOut": "退出登录"
@@ -66,7 +69,6 @@
   },
   "FxConverter": {
     "title": "汇率换算",
-    "intro": "选择货币并输入金额，即可马上算出换成其他货币是多少。",
     "fromLabel": "要换算的货币",
     "amount": "金额 ({currency})",
     "resultTitle": "换算成其他货币",
@@ -157,7 +159,8 @@
   },
   "Village": {
     "title": "AI 小镇",
-    "intro": "我们把每个小型 AI 模型做成了一位小镇居民。头发的颜色是该模型或开发该模型的公司的品牌色。目前先有三位居民入住，之后会陆续增加。",
+    "intro": "我们把每个小型 AI 模型做成了一位小镇居民。",
+    "introMore": "头发的颜色是该模型或开发该模型的公司的品牌色。目前先有三位居民入住，之后会陆续增加。",
     "progressLabel": "正在下载角色文件",
     "loading": "正在下载 {loaded} / {total}",
     "preparing": "正在把居民安置到小镇里。",

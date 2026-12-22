@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { InfoTip } from "@/components/ui/info-tip";
 import { AiCostCalculator } from "@/features/ai/components/ai-cost-calculator";
 import { getIndicatorSummaries } from "@/features/indicators/data";
 import { usdRateFor } from "@/features/indicators/usd-rate";
@@ -15,9 +16,11 @@ export default async function AiCalculatorPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6">
-      <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-1">
         <h1 className="text-lg font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("intro")}</p>
+        <InfoTip>
+          <p>{t("intro")}</p>
+        </InfoTip>
       </div>
       <AiCostCalculator localRate={usdRateFor(locale, summaries)} />
     </main>

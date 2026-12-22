@@ -6,6 +6,9 @@
   "LocaleSwitcher": {
     "label": "언어 선택"
   },
+  "InfoTip": {
+    "label": "설명 보기"
+  },
   "UserMenu": {
     "signIn": "로그인",
     "signOut": "로그아웃"
@@ -66,7 +69,6 @@
   },
   "FxConverter": {
     "title": "환율 계산기",
-    "intro": "통화를 고르고 금액을 넣으면 다른 통화로 얼마인지 바로 계산합니다.",
     "fromLabel": "바꿀 통화",
     "amount": "금액 ({currency})",
     "resultTitle": "다른 통화로 바꾼 금액",
@@ -157,7 +159,8 @@
   },
   "Village": {
     "title": "AI 마을",
-    "intro": "작은 AI 모델 하나를 마을 주민 한 명으로 만들었습니다. 머리 색은 그 모델이나 모델을 만든 회사의 대표 색입니다. 지금은 세 명이 먼저 이사 왔고, 주민은 차례로 늘어납니다.",
+    "intro": "작은 AI 모델 하나를 마을 주민 한 명으로 만들었습니다.",
+    "introMore": "머리 색은 그 모델이나 모델을 만든 회사의 대표 색입니다. 지금은 세 명이 먼저 이사 왔고, 주민은 차례로 늘어납니다.",
     "progressLabel": "캐릭터 파일 받는 중",
     "loading": "{loaded} / {total} 받는 중",
     "preparing": "주민들을 마을에 세우는 중입니다.",

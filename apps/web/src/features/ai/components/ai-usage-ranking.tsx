@@ -1,5 +1,6 @@
 import type { Locale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { InfoTip } from "@/components/ui/info-tip";
 import type { AiUsageRow } from "../data";
 import { getAiUsageRanking } from "../data";
 import { formatDate, formatLocalCurrency, formatShare, formatTokens, formatUsd } from "../format";
@@ -12,7 +13,7 @@ export type LocalRate = { currency: string; perUsd: number };
 const PRICE_COLUMNS = ["input", "output", "cacheRead", "cacheWrite"] as const;
 
 // AI 모델 가격 화면의 본문. OpenRouter 에서 많이 쓰인 모델부터 한 줄씩 두고, 회사 공식 가격을 옆에 붙인다.
-// 위에 합산 기간, 가격 출처, 단위, 환율 안내를 둔다. 좁은 화면에서는 표만 옆으로 밀어 본다.
+// 위에 단위를 두고, 합산 기간, 가격 출처, 환율, 캐시 안내는 그 옆 i 아이콘에 접어 둔다. 좁은 화면에서는 표만 옆으로 밀어 본다.
 // 표 상자에 relative 를 둔다. 값 없음 칸의 화면 낭독기용 글자(sr-only)는 위치가 absolute 라서, 이것이 없으면 상자 밖으로 빠져 페이지 전체가 옆으로 넓어진다.
 export async function AiUsageRanking({ localRate }: { localRate: LocalRate | null }) {
   const [t, locale, ranking] = await Promise.all([
@@ -27,23 +28,25 @@ export async function AiUsageRanking({ localRate }: { localRate: LocalRate | nul
 
   return (
     <>
-      <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-        <p>
-          {t("usageNote", {
-            start: formatDate(locale, ranking.start),
-            end: formatDate(locale, ranking.end),
-          })}
-        </p>
-        <p>{t("priceNote")}</p>
+      <div className="flex items-center gap-1 text-sm text-muted-foreground">
         <p>{t("unitNote")}</p>
-        {localRate !== null && (
+        <InfoTip>
           <p>
-            {t("localNote", {
-              rate: formatLocalCurrency(locale, localRate.currency, localRate.perUsd),
+            {t("usageNote", {
+              start: formatDate(locale, ranking.start),
+              end: formatDate(locale, ranking.end),
             })}
           </p>
-        )}
-        <p>{t("cacheNote")}</p>
+          <p>{t("priceNote")}</p>
+          {localRate !== null && (
+            <p>
+              {t("localNote", {
+                rate: formatLocalCurrency(locale, localRate.currency, localRate.perUsd),
+              })}
+            </p>
+          )}
+          <p>{t("cacheNote")}</p>
+        </InfoTip>
       </div>
       <div className="card-surface relative overflow-x-auto">
         <table className="w-full text-sm">

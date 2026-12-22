@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { InfoTip } from "@/components/ui/info-tip";
 import type { CalculatorModel, CostRow, Limit } from "../calculator";
 import {
   costRows,
@@ -73,29 +74,41 @@ export function CostCalculator({ models, localRate }: Props) {
     return share === null ? row.model.label : `${row.model.label} · ${share}`;
   };
 
+  // 환율 안내는 API 비용과 요금제 요금 모두에 해당하므로 두 i 아이콘에 모두 넣는다. 환율이 없으면 넣지 않는다.
+  const rateNote =
+    localRate === null ? null : (
+      <p>
+        {t("rateNote", {
+          rate: formatLocalCurrency(locale, localRate.currency, localRate.perUsd),
+        })}
+      </p>
+    );
+
   return (
     <div className="flex flex-col gap-6">
       <section aria-labelledby="calculator-input" className="card-surface flex flex-col gap-4 p-4">
-        <h2 id="calculator-input" className="font-semibold">
-          {t("inputTitle")}
-        </h2>
-        <div className="flex flex-col gap-2">
-          {/* 직업을 고르면(같은 직업을 다시 눌러도) 고쳐 둔 하루 사용량을 지우고 그 직업의 추정값으로 돌아간다.
-              사용 일수와 월 실수령액은 직업과 상관이 없으므로 그대로 둔다. */}
-          <div role="group" aria-label={t("jobLabel")} className="flex flex-wrap gap-1">
-            {JOBS.map((job) => (
-              <Button
-                key={job}
-                variant={job === query.job ? "secondary" : "ghost"}
-                size="sm"
-                aria-pressed={job === query.job}
-                onClick={() => setQuery({ job, requests: null, input: null, output: null })}
-              >
-                {t(`jobs.${job}`)}
-              </Button>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">{t("jobNote")}</p>
+        <div className="flex items-center gap-1">
+          <h2 id="calculator-input" className="font-semibold">
+            {t("inputTitle")}
+          </h2>
+          <InfoTip>
+            <p>{t("jobNote")}</p>
+          </InfoTip>
+        </div>
+        {/* 직업을 고르면(같은 직업을 다시 눌러도) 고쳐 둔 하루 사용량을 지우고 그 직업의 추정값으로 돌아간다.
+            사용 일수와 월 실수령액은 직업과 상관이 없으므로 그대로 둔다. */}
+        <div role="group" aria-label={t("jobLabel")} className="flex flex-wrap gap-1">
+          {JOBS.map((job) => (
+            <Button
+              key={job}
+              variant={job === query.job ? "secondary" : "ghost"}
+              size="sm"
+              aria-pressed={job === query.job}
+              onClick={() => setQuery({ job, requests: null, input: null, output: null })}
+            >
+              {t(`jobs.${job}`)}
+            </Button>
+          ))}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <NumberField
@@ -136,9 +149,16 @@ export function CostCalculator({ models, localRate }: Props) {
         </div>
       </section>
       <section aria-labelledby="calculator-result" className="flex flex-col gap-4">
-        <h2 id="calculator-result" className="font-semibold">
-          {t("resultTitle")}
-        </h2>
+        <div className="flex items-center gap-1">
+          <h2 id="calculator-result" className="font-semibold">
+            {t("resultTitle")}
+          </h2>
+          <InfoTip>
+            <p>{t("formulaNote")}</p>
+            <p>{t("scopeNote")}</p>
+            {rateNote}
+          </InfoTip>
+        </div>
         {rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noPrices")}</p>
         ) : (
@@ -177,15 +197,18 @@ export function CostCalculator({ models, localRate }: Props) {
             />
           </>
         )}
-        <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-          <p>{t("formulaNote")}</p>
-          <p>{t("scopeNote")}</p>
-        </div>
       </section>
       <section aria-labelledby="calculator-plans" className="flex flex-col gap-4">
-        <h2 id="calculator-plans" className="font-semibold">
-          {t("plansTitle")}
-        </h2>
+        <div className="flex items-center gap-1">
+          <h2 id="calculator-plans" className="font-semibold">
+            {t("plansTitle")}
+          </h2>
+          <InfoTip>
+            <p>{t("plansNote")}</p>
+            <p>{t("plansSource", { date: formatDate(locale, PLANS_CHECKED_ON) })}</p>
+            {rateNote}
+          </InfoTip>
+        </div>
         <CostList
           id="calculator-plan-list"
           title={t("plansList")}
@@ -199,18 +222,6 @@ export function CostCalculator({ models, localRate }: Props) {
             href: row.plan.source,
           }))}
         />
-        {/* 환율 안내는 API 비용과 요금제 요금 모두에 해당하므로 화면 맨 아래에 한 번만 둔다. */}
-        <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-          <p>{t("plansNote")}</p>
-          <p>{t("plansSource", { date: formatDate(locale, PLANS_CHECKED_ON) })}</p>
-          {localRate !== null && (
-            <p>
-              {t("rateNote", {
-                rate: formatLocalCurrency(locale, localRate.currency, localRate.perUsd),
-              })}
-            </p>
-          )}
-        </div>
       </section>
     </div>
   );

@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { InfoTip } from "@/components/ui/info-tip";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getAiUsageRanking } from "../data";
@@ -46,7 +47,12 @@ export async function AiUsageOverview() {
   return (
     <section aria-labelledby="overview-usage" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-        {heading}
+        <div className="flex items-center gap-1">
+          {heading}
+          <InfoTip>
+            <p>{t("freeNote")}</p>
+          </InfoTip>
+        </div>
         <span className="text-xs text-muted-foreground">
           {t("period", {
             start: formatDate(locale, ranking.start),
@@ -102,7 +108,6 @@ export async function AiUsageOverview() {
           </Link>
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">{t("freeNote")}</p>
     </section>
   );
 }
